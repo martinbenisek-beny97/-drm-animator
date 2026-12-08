@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor – Full HD</title>
+<title>DRM Animátor v10</title>
 
 <style>
 *{box-sizing:border-box}
@@ -63,7 +63,7 @@ input[type=file]{
 }
 
 .effect{
-  background:#292c31;
+  background:#111318;
   color:#fff;
   border:2px solid transparent;
   border-radius:14px;
@@ -72,9 +72,8 @@ input[type=file]{
   cursor:pointer
 }
 
-.effect.selected{
-  border-color:#fff
-}
+.effect.selected{background:#3186e8;color:#071321;border-color:#70b4ff;box-shadow:0 0 0 1px #70b4ff inset}
+.effect.selected span{color:#102b45}
 
 .effect b{
   display:block;
@@ -97,7 +96,7 @@ input[type=file]{
 .type-btn{
   flex:1;
   border:1px solid #555;
-  background:#292c31;
+  background:#111318;
   color:#fff;
   border-radius:12px;
   padding:12px;
@@ -105,10 +104,7 @@ input[type=file]{
   cursor:pointer
 }
 
-.type-btn.selected{
-  border-color:#fff;
-  background:#35383e
-}
+.type-btn.selected{border-color:#70b4ff;background:#3186e8;color:#071321}
 
 textarea{
   width:100%;
@@ -131,7 +127,7 @@ textarea{
 }
 
 .option{
-  background:#292c31;
+  background:#303743;
   border-radius:12px;
   padding:12px
 }
@@ -189,10 +185,7 @@ textarea{
   font-size:16px
 }
 
-.align-btn.selected{
-  border-color:#fff;
-  background:#35383e
-}
+.align-btn.selected{border-color:#70b4ff;background:#3186e8;color:#071321}
 
 .preview{
   width:100%;
@@ -214,7 +207,7 @@ textarea{
 }
 
 .control{
-  margin-top:16px
+  margin-top:16px;padding:12px;border-radius:12px;background:#29313d
 }
 
 .control-header{
@@ -232,24 +225,22 @@ input[type=range]{
 }
 
 .presets{
-  display:flex;
+  padding:10px;border-radius:12px;background:#29313d;display:flex;
   gap:7px;
   flex-wrap:wrap;
   margin-top:10px
 }
 
 .preset,.mode{
-  border:1px solid #555;
-  background:#292c31;
+  border:1px solid #59616c;
+  background:#111318;
   color:#fff;
   border-radius:9px;
   padding:8px 11px;
   cursor:pointer
 }
-
-.mode.selected{
-  border-color:#fff
-}
+.preset,.mode,.align-btn,.effect,.type-btn{transition:background .12s,border-color .12s}
+.mode.selected{background:#3186e8;color:#071321;border-color:#70b4ff}
 
 .controls{
   display:flex;
@@ -283,6 +274,49 @@ input[type=range]{
 .hidden{
   display:none
 }
+.arrival-settings{margin-top:16px;padding:16px;border:1px solid #444;border-radius:14px;background:#24262b}
+.arrival-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrival-settings select{width:100%;height:40px;padding:0 10px;border:1px solid #555;border-radius:8px;background:#111318;color:#fff}
+.arrival-settings input[type=range]{width:100%}
+.arrival-field{background:#303743;border-radius:10px;padding:12px}
+.arrival-field label{display:block;color:#aeb2b8;font-size:13px;margin-bottom:8px}
+
+/* Přehledné barevné členění sekcí */
+.wrap > .card:nth-of-type(1){background:#20242b;border:1px solid #354354}
+.wrap > .card:nth-of-type(2){background:#24232d;border:1px solid #403a59}
+.wrap > .card:nth-of-type(3){background:#20282a;border:1px solid #35504d}
+.wrap > .card:nth-of-type(4){background:#29251f;border:1px solid #5a4933}
+.wrap > .card:nth-of-type(5){background:#222630;border:1px solid #39465f}
+.wrap > .card:nth-of-type(6){background:#29232a;border:1px solid #574052}
+.option,.arrival-field{border:1px solid #3d4b5e}
+.align-btn,.preset,.mode{background:#111318;color:#fff}
+.align-btn.selected,.preset.selected{background:#3186e8;color:#071321;border-color:#70b4ff}
+/* Všechny volby mají jednotný černobílý vzhled a modrý aktivní stav */
+.direction-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.direction-btn{min-height:42px;border:1px solid #59616c;border-radius:9px;background:#111318;color:#f4f6f8;font-weight:700;cursor:pointer;padding:8px 6px}
+.direction-btn.selected{background:#3186e8;color:#071321;border-color:#70b4ff;box-shadow:0 0 0 1px #70b4ff inset}
+.direction-btn:focus-visible,.effect:focus-visible,.type-btn:focus-visible{outline:2px solid #70b4ff;outline-offset:2px}
+.arrival-field .direction-buttons{margin-top:5px}
+@media(max-width:440px){.direction-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Výraznější oddělení jednotlivých pracovních bloků */
+.card{border:2px solid #53647a;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.arrival-settings{border:2px solid #647b98;background:#202936}
+.arrival-field,.option{border:2px solid #52647a;background:#303c4c;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.control{border:2px solid #52647a;background:#293747}
+.presets{border:2px solid #52647a;background:#263344}
+.arrival-field label,.option label{color:#e0e7f0}
+.arrival-field .control-header{align-items:center;gap:8px}
+.arrival-field .value,.control-header .value{display:inline-block;background:#172333;border:1px solid #52647a;border-radius:7px;padding:3px 8px;color:#dcecff;font-weight:700;white-space:nowrap}
+.arrival-field input[type=range]{display:block;margin:12px 0 3px;padding:7px 4px;border-radius:9px;background:#1a2533;accent-color:#58a5ff}
+input[type=range]{height:30px;cursor:pointer;accent-color:#58a5ff}
+input[type=range]::-webkit-slider-thumb{width:24px;height:24px;border-radius:50%;background:#75b7ff;border:2px solid #e8f4ff;box-shadow:0 1px 5px #0008;-webkit-appearance:none}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#75b7ff;border:2px solid #e8f4ff;box-shadow:0 1px 5px #0008}
+.state-toggle{width:100%;min-height:44px;border:2px solid #68788c;border-radius:10px;background:#111820;color:#fff;font-weight:750;font-size:15px;cursor:pointer;padding:9px 12px;text-align:center}
+.state-toggle.selected{background:#3186e8;color:#071321;border-color:#9acbff;box-shadow:0 0 0 1px #70b4ff inset}
+/* Větší úchop posuvníků pro přesnější ovládání na dotykové obrazovce */
+.control input[type=range]{height:34px;padding:6px 3px}
+@media(max-width:650px){.arrival-grid{grid-template-columns:1fr}}
 
 @media(max-width:650px){
 
@@ -307,21 +341,17 @@ input[type=range]{
 
 <div class="card">
 
-<h1>🎬 DRM Animátor</h1>
+<h1>🎬 DRM Animátor v10</h1>
 
 <p>
-Nejdřív animaci pojmenuj, potom vyber obrázek nebo vytvoř nápis.
+Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 </p>
 
-<h2>1. Pojmenuj animaci</h2>
-<div class="control" style="margin-top:0;margin-bottom:18px">
-  <input id="animationName" type="text" maxlength="80"
-    placeholder="Např. Přílet loga DRM" autocomplete="off"
-    style="width:100%;height:46px;border:1px solid #555;border-radius:12px;background:#111318;color:#fff;padding:0 13px;font:inherit">
-  <div class="note">Tento název se použije jako název staženého GIF souboru.</div>
+<div class="control">
+<label for="animationName">Název animace / výsledného GIF souboru</label>
+<input id="animationName" type="text" maxlength="80" value="DRM-animace" placeholder="Např. Moderátor – přílet" style="width:100%;padding:12px;border-radius:10px;border:1px solid #555;background:#111318;color:#fff">
 </div>
 
-<h2>2. Vyber obsah</h2>
 <div class="type-switch">
 
 <button class="type-btn selected" data-type="image">
@@ -366,40 +396,60 @@ Nejdřív animaci pojmenuj, potom vyber obrázek nebo vytvoř nápis.
 
 <div class="card">
 
-<h2>3. Vyber animaci</h2>
+<h2>2. Vyber animaci</h2>
 
 <div class="grid">
+<button class="effect selected" data-e="arrive"><b>➡️ Přílet</b><span>Přijede zvoleným směrem a zůstane</span></button>
+<button class="effect" data-e="fly"><b>🚀 Průlet</b><span>Přes celou obrazovku</span></button>
+<button class="effect" data-e="pop"><b>💥 Vyskočení</b><span>Zvětší se, chvíli vydrží a zmizí</span></button>
+<button class="effect" data-e="arriveStayLeave"><b>🚦 Příjezd – výdrž – odjezd</b><span>Přijede, počká a odjede</span></button>
+</div>
 
-<button class="effect selected" data-e="in">
-<b>➡️ Přílet</b>
-<span>Zleva na místo</span>
-</button>
+<div id="arriveSettings" class="arrival-settings">
+<h2 style="margin-bottom:12px">Nastavení příletu</h2>
+<div class="arrival-field"><label>Směr příletu</label><div class="direction-buttons" role="group" aria-label="Směr příletu">
+<button type="button" class="direction-btn selected" data-group="arrive" data-value="left" aria-pressed="true">← Zleva</button><button type="button" class="direction-btn" data-group="arrive" data-value="right" aria-pressed="false">Zprava →</button><button type="button" class="direction-btn" data-group="arrive" data-value="top" aria-pressed="false">↑ Shora</button><button type="button" class="direction-btn" data-group="arrive" data-value="bottom" aria-pressed="false">↓ Zdola</button>
+</div></div></div>
 
-<button class="effect" data-e="inRight">
-<b>⬅️ Přílet zprava</b>
-<span>Zprava na místo</span>
-</button>
+<div id="popSettings" class="arrival-settings hidden">
+<h2 style="margin-bottom:12px">Nastavení vyskočení</h2><div class="arrival-grid">
+<div class="arrival-field"><div class="control-header"><label for="popInDuration">Doba zvětšení</label><span class="value" id="popInDurationValue">0,5 s</span></div><input id="popInDuration" type="range" min="0.2" max="3" step="0.1" value="0.5"></div>
+<div class="arrival-field"><div class="control-header"><label for="popHoldDuration">Výdrž v plné velikosti</label><span class="value" id="popHoldDurationValue">1 s</span></div><input id="popHoldDuration" type="range" min="0" max="10" step="0.5" value="1"></div>
+<div class="arrival-field"><div class="control-header"><label for="popOutDuration">Doba zmenšení a zmizení</label><span class="value" id="popOutDurationValue">0,5 s</span></div><input id="popOutDuration" type="range" min="0.2" max="3" step="0.1" value="0.5"></div>
+</div></div>
 
-<button class="effect" data-e="fly">
-<b>🚀 Průlet</b>
-<span>Přes celou obrazovku</span>
-</button>
+<div id="rotationSettings" class="arrival-settings">
+<h2 style="margin-bottom:12px">Otočení objektu</h2><div class="arrival-grid">
+<div class="arrival-field"><label>Otáčení během animace</label><button type="button" class="state-toggle" id="rotateEnabled" aria-pressed="false">Vypnuto</button></div>
+<div class="arrival-field"><label for="rotateTurns">Počet otočení</label><select id="rotateTurns"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="custom">Vlastní počet…</option></select><input id="rotateCustom" type="number" min="0.25" max="30" step="0.25" value="1" class="hidden" style="width:100%;margin-top:8px;height:38px;border-radius:8px;background:#111318;color:white;border:1px solid #555;padding:8px"></div>
+</div><div class="note">Otočení je ve výchozím stavu vypnuté. Probíhá současně se zvolenou animací.</div></div>
 
-<button class="effect" data-e="spin">
-<b>🔄 Otočka</b>
-<span>1× otočení na místě</span>
-</button>
+<div id="flySettings" class="arrival-settings hidden">
+<h2 style="margin-bottom:12px">Nastavení směru průletu</h2>
+<div class="arrival-grid">
+<div class="arrival-field"><label>Směr průletu</label><div class="direction-buttons" id="flyDirectionButtons" role="group" aria-label="Směr průletu">
+<button type="button" class="direction-btn selected" data-group="fly" data-value="leftToRight" aria-pressed="true">← Zleva</button>
+<button type="button" class="direction-btn" data-group="fly" data-value="rightToLeft" aria-pressed="false">Zprava →</button>
+<button type="button" class="direction-btn" data-group="fly" data-value="bottomToTop" aria-pressed="false">↑ Zdola</button>
+<button type="button" class="direction-btn" data-group="fly" data-value="topToBottom" aria-pressed="false">↓ Shora</button>
+</div></div>
+</div>
+</div>
 
-<button class="effect" data-e="pop">
-<b>💥 Vyskočení</b>
-<span>Objeví se zvětšením</span>
-</button>
-
-<button class="effect" data-e="glow">
-<b>✨ Záře</b>
-<span>Objeví se a zmizí</span>
-</button>
-
+<div id="arrivalSettings" class="arrival-settings hidden">
+<h2 style="margin-bottom:12px">Nastavení příjezdu a odjezdu</h2>
+<div class="arrival-grid">
+<div class="arrival-field"><label>Směr příjezdu</label><div class="direction-buttons" role="group" aria-label="Směr příjezdu">
+<button type="button" class="direction-btn selected" data-group="stayArrival" data-value="left" aria-pressed="true">← Zleva</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="right" aria-pressed="false">Zprava →</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="top" aria-pressed="false">↑ Shora</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="bottom" aria-pressed="false">↓ Zdola</button>
+</div></div>
+<div class="arrival-field"><div class="control-header"><label for="arrivalDuration">Doba příjezdu</label><span class="value" id="arrivalDurationValue">1 s</span></div><input id="arrivalDuration" type="range" min="0.5" max="5" step="0.5" value="1"></div>
+<div class="arrival-field"><div class="control-header"><label for="stayDuration">Výdrž na místě</label><span class="value" id="stayDurationValue">5 s</span></div><input id="stayDuration" type="range" min="1" max="30" step="1" value="5"></div>
+<div class="arrival-field"><label>Směr odjezdu</label><div class="direction-buttons" role="group" aria-label="Směr odjezdu">
+<button type="button" class="direction-btn selected" data-group="departure" data-value="right" aria-pressed="true">Doprava →</button><button type="button" class="direction-btn" data-group="departure" data-value="left" aria-pressed="false">← Doleva</button><button type="button" class="direction-btn" data-group="departure" data-value="top" aria-pressed="false">↑ Nahoru</button><button type="button" class="direction-btn" data-group="departure" data-value="bottom" aria-pressed="false">↓ Dolů</button>
+</div></div>
+<div class="arrival-field"><div class="control-header"><label for="departureDuration">Doba odjezdu</label><span class="value" id="departureDurationValue">1 s</span></div><input id="departureDuration" type="range" min="0.5" max="5" step="0.5" value="1"></div>
+</div>
+<div class="note">Cílové místo a velikost se nastavují výše v části Nastavení objektu.</div>
 </div>
 
 </div>
@@ -407,7 +457,7 @@ Nejdřív animaci pojmenuj, potom vyber obrázek nebo vytvoř nápis.
 
 <div class="card">
 
-<h2>4. Nastavení objektu</h2>
+<h2>3. Nastavení objektu</h2>
 
 <div class="control">
 
@@ -641,13 +691,7 @@ Vzhled textu
 
 <label>Stín</label>
 
-<div class="check">
-
-<input id="shadowEnabled" type="checkbox">
-
-<span>Zapnout stín</span>
-
-</div>
+<button type="button" class="state-toggle" id="shadowEnabled" aria-pressed="false">Vypnuto</button>
 
 </div>
 
@@ -656,13 +700,7 @@ Vzhled textu
 
 <label>Záře</label>
 
-<div class="check">
-
-<input id="glowEnabled" type="checkbox">
-
-<span>Zapnout záři</span>
-
-</div>
+<button type="button" class="state-toggle" id="glowEnabled" aria-pressed="false">Vypnuto</button>
 
 </div>
 
@@ -675,9 +713,9 @@ Vzhled textu
 
 <div class="card">
 
-<h2>5. Rychlost a opakování</h2>
+<h2>4. Rychlost a opakování</h2>
 
-<div class="control">
+<div class="control" id="standardDurationControl">
 
 <div class="control-header">
 
@@ -701,7 +739,7 @@ Vzhled textu
 </div>
 
 
-<div class="presets">
+<div class="presets" id="standardDurationPresets">
 
 <button class="preset durationPreset" data-duration="1">
 ⚡ 1 s
@@ -759,13 +797,13 @@ Jednou
 
 <div class="card">
 
-<h2>6. Náhled</h2>
+<h2>5. Náhled</h2>
 
 <canvas
   id="c"
   class="preview"
-  width="1920"
-  height="1080"
+  width="1280"
+  height="720"
 ></canvas>
 
 
@@ -818,6 +856,15 @@ let posY=50;
 
 let duration=2;
 let mode="once";
+let arrivalDirection="left";
+let arrivalDuration=1;
+let stayDuration=5;
+let departureDirection="right";
+let departureDuration=1;
+let flyDirection="leftToRight";
+let arriveDirection="left";
+let popInDuration=.5, popHoldDuration=1, popOutDuration=.5;
+let rotateEnabled=false, rotateTurns=1;
 
 let playing=false;
 let stopPreview=false;
@@ -842,18 +889,6 @@ const status=document.getElementById("status");
 
 function setStatus(t){
   status.textContent=t;
-}
-
-function makeSafeFilename(name){
-  const cleaned=(name||"")
-    .trim()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-zA-Z0-9._ -]/g,"")
-    .replace(/[\s._-]+/g,"-")
-    .replace(/^-+|-+$/g,"")
-    .slice(0,80);
-  return cleaned || "DRM-animace";
 }
 
 
@@ -979,6 +1014,13 @@ document.querySelectorAll(".effect").forEach(b=>{
     b.classList.add("selected");
 
     effect=b.dataset.e;
+    document.getElementById("arrivalSettings").classList.toggle("hidden",effect!=="arriveStayLeave");
+    document.getElementById("arriveSettings").classList.toggle("hidden",effect!=="arrive");
+    document.getElementById("flySettings").classList.toggle("hidden",effect!=="fly");
+    document.getElementById("popSettings").classList.toggle("hidden",effect!=="pop");
+    const customDuration=effect==="arriveStayLeave"||effect==="pop";
+    document.getElementById("standardDurationControl").classList.toggle("hidden",customDuration);
+    document.getElementById("standardDurationPresets").classList.toggle("hidden",customDuration);
 
     draw(0);
 
@@ -1072,6 +1114,37 @@ document.querySelectorAll(".preset").forEach(b=>{
 });
 
 
+/* Směrová tlačítka – jediná aktivní volba v každé skupině */
+document.querySelectorAll(".direction-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const group=button.dataset.group, value=button.dataset.value;
+    document.querySelectorAll('.direction-btn[data-group="'+group+'"]').forEach(item=>{
+      const active=item===button;
+      item.classList.toggle("selected",active);
+      item.setAttribute("aria-pressed",active?"true":"false");
+    });
+    if(group==="fly")flyDirection=value;
+    if(group==="arrive")arriveDirection=value;
+    if(group==="stayArrival")arrivalDirection=value;
+    if(group==="departure")departureDirection=value;
+    draw(0);
+  });
+});
+[
+  ["arrivalDuration",v=>arrivalDuration=v,"arrivalDurationValue"],
+  ["stayDuration",v=>stayDuration=v,"stayDurationValue"],
+  ["departureDuration",v=>departureDuration=v,"departureDurationValue"],
+  ["popInDuration",v=>popInDuration=v,"popInDurationValue"],
+  ["popHoldDuration",v=>popHoldDuration=v,"popHoldDurationValue"],
+  ["popOutDuration",v=>popOutDuration=v,"popOutDurationValue"]
+].forEach(([id,setter,valueId])=>{
+  document.getElementById(id).addEventListener("input",e=>{
+    const v=+e.target.value;setter(v);
+    document.getElementById(valueId).textContent=v+" s";
+    draw(0);
+  });
+});
+
 /* DÉLKA */
 
 document.getElementById("duration").addEventListener("input",e=>{
@@ -1119,6 +1192,28 @@ document.querySelectorAll(".mode").forEach(b=>{
 
 });
 
+
+/* OTOČENÍ – volitelná vlastnost všech animací */
+function bindStateToggle(id, onChange){
+  const button=document.getElementById(id);
+  button.addEventListener("click",()=>{
+    const active=button.getAttribute("aria-pressed")!=="true";
+    button.setAttribute("aria-pressed",String(active));
+    button.classList.toggle("selected",active);
+    button.textContent=active?"Zapnuto":"Vypnuto";
+    onChange(active);
+  });
+}
+bindStateToggle("rotateEnabled",active=>{rotateEnabled=active;draw(0);});
+bindStateToggle("shadowEnabled",active=>{shadowEnabled=active;draw(0);});
+bindStateToggle("glowEnabled",active=>{glowEnabled=active;draw(0);});
+document.getElementById("rotateTurns").addEventListener("change",e=>{
+  const custom=e.target.value==="custom";
+  document.getElementById("rotateCustom").classList.toggle("hidden",!custom);
+  if(!custom)rotateTurns=+e.target.value;
+  draw(0);
+});
+document.getElementById("rotateCustom").addEventListener("input",e=>{rotateTurns=Math.max(.25,Math.min(30,+e.target.value||1));draw(0);});
 
 /* ZAROVNÁNÍ */
 
@@ -1209,33 +1304,37 @@ document.getElementById("outlineWidth").addEventListener("input",e=>{
 });
 
 
-document.getElementById("shadowEnabled").addEventListener("change",e=>{
-
-  shadowEnabled=e.target.checked;
-  draw(0);
-
-});
 
 
-document.getElementById("glowEnabled").addEventListener("change",e=>{
-
-  glowEnabled=e.target.checked;
-  draw(0);
-
-});
 
 
 /* POČET SNÍMKŮ */
 
 function totalFrames(){
-
-  return Math.max(
-    2,
-    Math.round(duration*FPS)+1
-  );
-
+  if(effect==="arriveStayLeave"){
+    return Math.max(2,Math.round(arrivalDuration*FPS)+1)+Math.max(1,Math.round(stayDuration*FPS))+Math.max(2,Math.round(departureDuration*FPS)+1);
+  }
+  if(effect==="pop") return Math.max(2,Math.round(popInDuration*FPS)+1)+Math.max(1,Math.round(popHoldDuration*FPS))+Math.max(2,Math.round(popOutDuration*FPS)+1);
+  return Math.max(2,Math.round(duration*FPS)+1);
 }
-
+function arrivalPhaseAt(frame){
+  const a=Math.max(2,Math.round(arrivalDuration*FPS)+1), h=Math.max(1,Math.round(stayDuration*FPS)), d=Math.max(2,Math.round(departureDuration*FPS)+1);
+  if(frame<a)return {phase:"arrival",progress:frame/(a-1)};
+  if(frame<a+h)return {phase:"stay",progress:0};
+  return {phase:"departure",progress:Math.min(1,(frame-a-h)/(d-1))};
+}
+function popPhaseAt(frame){
+  const a=Math.max(2,Math.round(popInDuration*FPS)+1), h=Math.max(1,Math.round(popHoldDuration*FPS)), d=Math.max(2,Math.round(popOutDuration*FPS)+1);
+  if(frame<a)return {phase:"in",progress:frame/(a-1)};
+  if(frame<a+h)return {phase:"hold",progress:0};
+  return {phase:"out",progress:Math.min(1,(frame-a-h)/(d-1))};
+}
+function offscreenPoint(direction,halfW,halfH,targetX,targetY){
+  if(direction==="left")return {x:-halfW,y:targetY};
+  if(direction==="right")return {x:W+halfW,y:targetY};
+  if(direction==="top")return {x:targetX,y:-halfH};
+  return {x:targetX,y:H+halfH};
+}
 
 /* TEXT */
 
@@ -1245,10 +1344,9 @@ function drawText(){
 
   const lines=textValue.split("\n");
 
-  const outputScale=W/1280;
   const fontSize=Math.max(
     12,
-    Math.round(72*outputScale*(size/50))
+    Math.round(72*(size/50))
   );
 
   const weight=
@@ -1309,7 +1407,7 @@ function drawText(){
     ctx.shadowColor=
       "rgba(0,0,0,0.65)";
 
-    ctx.shadowBlur=12*(W/1280);
+    ctx.shadowBlur=12;
     ctx.shadowOffsetX=5;
     ctx.shadowOffsetY=5;
 
@@ -1318,7 +1416,7 @@ function drawText(){
   if(glowEnabled){
 
     ctx.shadowColor=textColor;
-    ctx.shadowBlur=22*(W/1280);
+    ctx.shadowBlur=22;
 
   }
 
@@ -1328,7 +1426,7 @@ function drawText(){
       outlineColor;
 
     ctx.lineWidth=
-      outlineWidth*(W/1280);
+      outlineWidth;
 
     ctx.lineJoin="round";
 
@@ -1367,160 +1465,64 @@ function drawText(){
 /* VYKRESLENÍ */
 
 function renderFrame(t){
-
   ctx.clearRect(0,0,W,H);
-
-  t=Math.max(
-    0,
-    Math.min(1,t)
-  );
-
-  const e=ease(t);
-
-  let x=
-    W*posX/100;
-
-  let y=
-    H*posY/100;
-
-  let alpha=1;
-  let rotation=0;
-
-
-  if(effect==="in"){
-
-    const travel=350*(W/1280);
-    x=
-      -travel+
-      (W*posX/100+travel)*e;
-
+  t=Math.max(0,Math.min(1,t));
+  const frame=Math.round(t*(totalFrames()-1));
+  let x=W*posX/100, y=H*posY/100, alpha=1, scaleFactor=1, rotation=0;
+  let phaseProgress=t;
+  const targetX=x,targetY=y;
+  let halfW=260,halfH=160;
+  if(objectType==="image" && img){
+    const base=Math.min(520/img.width,520/img.height)*(size/50);
+    halfW=img.width*base/2; halfH=img.height*base/2;
+  } else if(objectType==="text"){
+    const lines=textValue.split("\n"), fs=Math.max(12,Math.round(72*(size/50)));
+    ctx.font=(boldText?"700 ":"400 ")+fs+"px "+fontFamily;
+    halfW=Math.max(40,...lines.map(line=>ctx.measureText(line).width/2))+24;
+    halfH=Math.max(30,lines.length*fs*1.15/2)+24;
   }
 
-
-  if(effect==="inRight"){
-
-    const travel=350*(W/1280);
-    x=
-      W+travel+
-      (W*posX/100-W-travel)*e;
-
+  if(effect==="arrive"){
+    const from=offscreenPoint(arriveDirection,halfW,halfH,targetX,targetY), p=ease(t);
+    x=from.x+(targetX-from.x)*p; y=from.y+(targetY-from.y)*p;
+  } else if(effect==="fly"){
+    if(flyDirection==="leftToRight")x=-halfW+(W+2*halfW)*t;
+    else if(flyDirection==="rightToLeft")x=W+halfW-(W+2*halfW)*t;
+    else if(flyDirection==="bottomToTop")y=H+halfH-(H+2*halfH)*t;
+    else if(flyDirection==="topToBottom")y=-halfH+(H+2*halfH)*t;
+  } else if(effect==="arriveStayLeave"){
+    const state=arrivalPhaseAt(frame), dir=state.phase==="departure"?departureDirection:arrivalDirection;
+    const from=offscreenPoint(dir,halfW,halfH,targetX,targetY), p=ease(state.progress);
+    if(state.phase==="arrival"){x=from.x+(targetX-from.x)*p;y=from.y+(targetY-from.y)*p;phaseProgress=t;}
+    else if(state.phase==="departure"){x=targetX+(from.x-targetX)*p;y=targetY+(from.y-targetY)*p;phaseProgress=t;}
+    else {x=targetX;y=targetY;phaseProgress=t;}
+  } else if(effect==="pop"){
+    const state=popPhaseAt(frame);
+    if(state.phase==="in") {const p=ease(state.progress);scaleFactor=.08+.92*p;alpha=p;phaseProgress=state.progress;}
+    else if(state.phase==="hold"){scaleFactor=1;alpha=1;phaseProgress=0;}
+    else {const p=ease(state.progress);scaleFactor=1-.92*p;alpha=1-p;phaseProgress=state.progress;}
   }
-
-
-  if(effect==="fly"){
-
-    const travel=350*(W/1280);
-    x=
-      -travel+
-      (W+2*travel)*t;
-
-  }
-
-
-  if(effect==="spin"){
-
-    rotation=
-      Math.PI*2*e;
-
-  }
-
-
-  if(effect==="pop"){
-
-    alpha=
-      Math.min(
-        1,
-        e*3
-      );
-
-  }
-
-
-  if(effect==="glow"){
-
-    alpha=
-      Math.sin(
-        Math.PI*t
-      );
-
-  }
-
-
-  /* TEXT */
+  if(rotateEnabled) rotation=Math.PI*2*rotateTurns*phaseProgress;
 
   if(objectType==="text"){
-
     ctx.save();
-
     ctx.translate(x,y);
-
     ctx.rotate(rotation);
-
+    ctx.scale(scaleFactor,scaleFactor);
     ctx.globalAlpha=alpha;
-
-    ctx.translate(
-      -W*posX/100,
-      -H*posY/100
-    );
-
+    ctx.translate(-targetX,-targetY);
     drawText();
-
     ctx.restore();
-
     return;
-
   }
-
-
-  /* OBRÁZEK */
-
   if(objectType==="image"){
-
     if(!img)return;
-
-    const maxObjectSide=520*(W/1280);
-    const base=
-      Math.min(
-        maxObjectSide/img.width,
-        maxObjectSide/img.height
-      );
-
-    const finalScale=
-      base*(size/50);
-
-    let scale=
-      finalScale;
-
-    if(effect==="pop"){
-
-      scale=
-        finalScale*
-        (.08+.92*e);
-
-    }
-
-    ctx.save();
-
-    ctx.translate(x,y);
-
-    ctx.rotate(rotation);
-
-    ctx.globalAlpha=alpha;
-
-    ctx.drawImage(
-      img,
-      -img.width*scale/2,
-      -img.height*scale/2,
-      img.width*scale,
-      img.height*scale
-    );
-
+    const base=Math.min(520/img.width,520/img.height)*(size/50), sc=base*scaleFactor;
+    ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.globalAlpha=alpha;
+    ctx.drawImage(img,-img.width*sc/2,-img.height*sc/2,img.width*sc,img.height*sc);
     ctx.restore();
-
   }
-
 }
-
 
 /* DRAW */
 
@@ -1717,16 +1719,16 @@ document.getElementById("play").addEventListener("click",()=>{
 });
 
 
+/* Bezpečný název staženého souboru */
+function getSafeAnimationFilename(){
+  const raw=(document.getElementById("animationName").value||"").trim()||"DRM-animace";
+  const safe=raw.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._ -]/g,"-").replace(/[ .-]+$/g,"").replace(/\s+/g,"-").slice(0,80);
+  return (safe||"DRM-animace")+".gif";
+}
+
 /* EXPORT GIF */
 
 document.getElementById("download").addEventListener("click",async ()=>{
-
-  const animationName=document.getElementById("animationName").value.trim();
-  if(!animationName){
-    setStatus("Nejdřív pojmenuj animaci v kroku 1.");
-    document.getElementById("animationName").focus();
-    return;
-  }
 
   const ready=
     objectType==="image"
@@ -1802,9 +1804,10 @@ document.getElementById("download").addEventListener("click",async ()=>{
 
         height:H,
 
-        // clearRect() vytváří průhledné pixely s RGB 0,0,0.
-        // Transparentní klíč proto musí být černý, nikoli zelený.
-        transparent:0x000000,
+        // Rezervovaný RGB klíč 1,2,3. Černá (0,0,0) ani zelená
+        // (0,255,0) se jako klíč nepoužívají, takže zůstávají
+        // zachovány i v samotném obrázku.
+        transparent:0x010203,
 
         workerScript:workerURL
 
@@ -1822,12 +1825,28 @@ document.getElementById("download").addEventListener("click",async ()=>{
         f/(total-1)
       );
 
+      // GIF má binární průhlednost. Každý snímek je kompletní plátno.
+      // Alfa < 128 se převede přesně na rezervovaný RGB klíč (1,2,3);
+      // ostatní pixely zůstanou neprůhledné. Tím se zabrání tomu, aby
+      // se prázdná plocha měnila mezi černou a zelenou.
+      const exportCanvas=document.createElement("canvas");
+      exportCanvas.width=W;
+      exportCanvas.height=H;
+      const exportCtx=exportCanvas.getContext("2d",{willReadFrequently:true});
+      exportCtx.drawImage(canvas,0,0);
+      const frameData=exportCtx.getImageData(0,0,W,H);
+      const px=frameData.data;
+      for(let i=0;i<px.length;i+=4){
+        if(px[i+3]<128){px[i]=1;px[i+1]=2;px[i+2]=3;px[i+3]=255;}
+        else{px[i+3]=255;}
+      }
+      exportCtx.putImageData(frameData,0,0);
+
       gif.addFrame(
-        ctx,
+        exportCanvas,
         {
           copy:true,
           delay:Math.round(1000/FPS),
-          // Každý snímek je celý 1920×1080; po něm obnovit průhledné pozadí.
           dispose:2
         }
       );
@@ -1854,7 +1873,7 @@ document.getElementById("download").addEventListener("click",async ()=>{
 
       a.href=url;
 
-      a.download=makeSafeFilename(animationName)+".gif";
+      a.download=getSafeAnimationFilename();
 
       document.body.appendChild(a);
 
