@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v8</title>
+<title>DRM Animátor v9</title>
 
 <style>
 *{box-sizing:border-box}
@@ -305,6 +305,42 @@ input[type=range]{
     font-size:26px
   }
 }
+
+/* Friendly step-by-step layout */
+body{background:radial-gradient(ellipse at 10% 0%,#e9eaff 0,transparent 38%),#f5f6fc;color:#222746}
+.wrap{max-width:980px;padding:26px 18px 46px}
+.card{background:#fff;color:#222746;border:1px solid #e5e7f4;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(39,44,91,.08)}
+.step-head{width:100%;display:flex;align-items:center;gap:14px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.step-number{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#7457f5,#ad6ff1);color:white;font-size:21px;font-weight:900;box-shadow:0 5px 12px rgba(116,87,245,.25)}
+.step-head-copy{min-width:0;flex:1}
+.step-title{display:block;font-size:20px;font-weight:850;letter-spacing:-.3px}
+.step-summary{display:block;overflow:hidden;margin-top:3px;color:#747b98;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.step-chevron{flex:none;color:#7457f5;font-size:23px;transition:transform .2s}
+.card.is-open .step-chevron{transform:rotate(180deg)}
+.step-content{display:none;margin-top:20px;padding-top:20px;border-top:1px solid #eceefa}
+.card.is-open .step-content{display:block}
+.step-next{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(100deg,#7457f5,#a45ce0);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(116,87,245,.22)}
+.step-next:hover,.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.step-head:focus-visible,.step-next:focus-visible,.btn:focus-visible{outline:3px solid #f4a94f;outline-offset:3px}
+.card h1{color:#222746;font-size:29px}
+.card h2{color:#30365a}
+.card p,.note{color:#727996}
+.upload{border-color:#a89bf8;background:#f8f6ff;color:#5140ae}
+.effect{border-color:#e4e6f4;background:#f7f8fd;color:#252b4c}
+.effect span{color:#747b98}
+.effect.selected{border-color:#8068ee;background:#f1edff;box-shadow:0 0 0 2px rgba(128,104,238,.12)}
+.type-btn{border-color:#dedff0;background:#f5f6fc;color:#3b4162}
+.type-btn.selected{border-color:#8068ee;background:#f1edff;color:#4f3ab1}
+.option,.arrival-field{background:#f5f6fc;color:#303653}
+.arrival-settings{border-color:#e5e7f4;background:#fafaff}
+.option label,.arrival-field label{color:#707795}
+.preset,.mode{border-color:#dedff0;background:#f6f7fc;color:#424866}
+.mode.selected,.align-btn.selected{border-color:#8068ee;background:#f1edff;color:#4f3ab1}
+.align-btn{border-color:#dedff0;background:#fff;color:#424866}
+.btn{background:linear-gradient(100deg,#7457f5,#a45ce0);color:#fff;transition:transform .15s,filter .15s}
+.status{color:#606887}
+.preview{border:3px solid #e8e9f4}
+@media(max-width:650px){.wrap{padding:16px 12px 32px}.card{padding:17px;border-radius:20px}.step-number{width:40px;height:40px;border-radius:14px}.step-title{font-size:18px}}
 </style>
 </head>
 
@@ -1976,6 +2012,83 @@ document.getElementById("download").addEventListener("click",async ()=>{
   }
 
 });
+
+/* KROKOVÉ ROZHRANÍ */
+(()=>{
+  const cards=Array.from(document.querySelectorAll(".wrap > .card"));
+  const titles=["Co vytvoříme?","Vyber animaci","Nastav objekt","Délka a opakování","Náhled a stažení"];
+  const summaryNodes=[];
+  cards.forEach((card,index)=>{
+    const oldHeading=card.querySelector("h1,h2");
+    const body=document.createElement("div");
+    body.className="step-content";
+    Array.from(card.children).forEach(child=>{
+      if(child!==oldHeading)body.appendChild(child);
+    });
+    if(oldHeading)oldHeading.remove();
+    const head=document.createElement("button");
+    head.type="button";
+    head.className="step-head";
+    head.setAttribute("aria-expanded",index===0?"true":"false");
+    const number=document.createElement("span");
+    number.className="step-number";
+    number.textContent=String(index+1);
+    const copy=document.createElement("span");
+    copy.className="step-head-copy";
+    const title=document.createElement("span");
+    title.className="step-title";
+    title.textContent=titles[index];
+    const summary=document.createElement("span");
+    summary.className="step-summary";
+    copy.append(title,summary);
+    const chevron=document.createElement("span");
+    chevron.className="step-chevron";
+    chevron.setAttribute("aria-hidden","true");
+    chevron.textContent="⌄";
+    head.append(number,copy,chevron);
+    card.append(head,body);
+    card.classList.toggle("is-open",index===0);
+    summaryNodes.push(summary);
+    head.addEventListener("click",()=>{
+      const opening=!card.classList.contains("is-open");
+      cards.forEach(c=>{c.classList.remove("is-open");c.querySelector(".step-head").setAttribute("aria-expanded","false")});
+      if(opening){card.classList.add("is-open");head.setAttribute("aria-expanded","true")}
+    });
+    if(index<cards.length-1){
+      const next=document.createElement("button");
+      next.type="button";
+      next.className="step-next";
+      next.textContent=index===0?"Pokračovat k animaci →":index===3?"Přejít k náhledu →":"Hotovo, pokračovat →";
+      next.addEventListener("click",()=>{
+        if(index===0){
+          const ready=objectType==="image"?!!img:!!textValue.trim();
+          if(!ready){setStatus(objectType==="image"?"Nejdřív nahraj obrázek.":"Nejdřív napiš text.");return;}
+        }
+        cards[index].classList.remove("is-open");
+        cards[index].querySelector(".step-head").setAttribute("aria-expanded","false");
+        cards[index+1].classList.add("is-open");
+        cards[index+1].querySelector(".step-head").setAttribute("aria-expanded","true");
+        cards[index+1].scrollIntoView({behavior:"smooth",block:"nearest"});
+      });
+      body.appendChild(next);
+    }
+  });
+  const effectNames={in:"Přílet zleva",inRight:"Přílet zprava",fly:"Průlet",spin:"Otočka",pop:"Vyskočení",glow:"Záře",arriveStayLeave:"Příjezd – výdrž – odjezd"};
+  function updateSummaries(){
+    const filename=document.getElementById("uploadText").textContent.replace(/^✅\s*/,"");
+    summaryNodes[0].textContent=objectType==="text"?`Text • ${textValue.trim().replace(/\s+/g," ").slice(0,34)||"prázdný"}`:img?`Obrázek • ${filename}`:"Vyber obrázek nebo napiš text";
+    summaryNodes[1].textContent=effectNames[effect]||"Vyber efekt";
+    summaryNodes[2].textContent=`Velikost ${size}% • pozice ${posX}% / ${posY}%`;
+    summaryNodes[3].textContent=effect==="arriveStayLeave"?`Příjezd ${arrivalDuration}s • výdrž ${stayDuration}s • odjezd ${departureDuration}s • ${mode}`:`${duration}s • ${mode==="once"?"jednou":mode==="loop"?"smyčka":"odrážení"}`;
+    summaryNodes[4].textContent="Průhledné GIF • 1920 × 1080 • 15 FPS";
+  }
+  document.addEventListener("input",updateSummaries);
+  document.addEventListener("change",updateSummaries);
+document.addEventListener("click",event=>{
+  if(event.target.closest(".type-btn,.effect,.mode,.preset,.durationPreset"))updateSummaries();
+});
+  updateSummaries();
+})();
 
 </script>
 
