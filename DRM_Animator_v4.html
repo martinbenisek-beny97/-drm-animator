@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v7</title>
+<title>DRM Animátor v8</title>
 
 <style>
 *{box-sizing:border-box}
@@ -314,7 +314,7 @@ input[type=range]{
 
 <div class="card">
 
-<h1>🎬 DRM Animátor v7</h1>
+<h1>🎬 DRM Animátor v8</h1>
 
 <p>
 Nahraj obrázek nebo vytvoř animovaný nápis pro vysílání.
@@ -779,8 +779,8 @@ Jednou
 <canvas
   id="c"
   class="preview"
-  width="1280"
-  height="720"
+  width="1920"
+  height="1080"
 ></canvas>
 
 
@@ -802,7 +802,7 @@ Nejdřív nahraj obrázek nebo napiš text.
 
 
 <div class="note">
-Výstup 1280 × 720, průhledné pozadí, 15 snímků/s.
+Výstup 1920 × 1080, průhledné pozadí, 15 snímků/s.
 U režimu Loop a Odrážení se animace opakuje stále.
 </div>
 
@@ -815,9 +815,10 @@ U režimu Loop a Odrážení se animace opakuje stále.
 
 <script>
 
-const W=1280;
-const H=720;
+const W=1920;
+const H=1080;
 const FPS=15;
+const GIF_TRANSPARENT_RGB=[1,2,3];
 
 const canvas=document.getElementById("c");
 const ctx=canvas.getContext("2d");
@@ -1289,7 +1290,7 @@ function drawText(){
 
   const fontSize=Math.max(
     12,
-    Math.round(72*(size/50))
+    Math.round(108*(size/50))
   );
 
   const weight=
@@ -1444,8 +1445,8 @@ function renderFrame(t){
   if(effect==="in"){
 
     x=
-      -350+
-      (W*posX/100+350)*e;
+      -525+
+      (W*posX/100+525)*e;
 
   }
 
@@ -1453,8 +1454,8 @@ function renderFrame(t){
   if(effect==="inRight"){
 
     x=
-      W+350+
-      (W*posX/100-W-350)*e;
+      W+525+
+      (W*posX/100-W-525)*e;
 
   }
 
@@ -1462,8 +1463,8 @@ function renderFrame(t){
   if(effect==="fly"){
 
     x=
-      -350+
-      (W+700)*t;
+      -525+
+      (W+1050)*t;
 
   }
 
@@ -1531,8 +1532,8 @@ function renderFrame(t){
 
     const base=
       Math.min(
-        520/img.width,
-        520/img.height
+        780/img.width,
+        780/img.height
       );
 
     const finalScale=
@@ -1637,6 +1638,23 @@ function createSequence(){
 
   return [...Array(total).keys()];
 
+}
+
+/* GIF supports one transparent palette index, not partial alpha. Prepare
+   each rendered frame with a reserved transparent key and binary alpha. */
+function prepareGifFrame(){
+  const imageData=ctx.getImageData(0,0,W,H);
+  const data=imageData.data;
+  const [kr,kg,kb]=GIF_TRANSPARENT_RGB;
+  for(let i=0;i<data.length;i+=4){
+    const alpha=data[i+3]/255;
+    if(alpha<0.5){
+      data[i]=kr; data[i+1]=kg; data[i+2]=kb; data[i+3]=255;
+      continue;
+    }
+    data[i+3]=255;
+  }
+  return imageData;
 }
 
 
@@ -1852,11 +1870,13 @@ document.getElementById("download").addEventListener("click",async ()=>{
 
         quality:10,
 
+        repeat:mode==="once"?-1:0,
+
         width:W,
 
         height:H,
 
-        transparent:0x00ff00,
+        transparent:0x010203,
 
         workerScript:workerURL
 
@@ -1875,13 +1895,15 @@ document.getElementById("download").addEventListener("click",async ()=>{
       );
 
       gif.addFrame(
-        ctx,
+        prepareGifFrame(),
         {
           copy:true,
-          delay:Math.round(1000/FPS),
-          dispose:2
+          delay:Math.round(1000/FPS)
         }
       );
+
+      // gif.js 0.2.0 ignores `dispose` in addFrame options.
+      gif.frames[gif.frames.length-1].dispose=2;
 
     }
 
