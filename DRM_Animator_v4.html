@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v6</title>
+<title>DRM Animátor v7</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101114;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -23,6 +23,10 @@ input[type=file]{display:none}
 background-image:linear-gradient(45deg,#bbb 25%,transparent 25%),linear-gradient(-45deg,#bbb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#bbb 75%),linear-gradient(-45deg,transparent 75%,#bbb 75%);
 background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
 .control{margin-top:16px}
+.select-control{width:100%;margin-top:6px;padding:11px 12px;border:1px solid #555;border-radius:10px;background:#292c31;color:#fff;font-size:15px}
+.arrival-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.arrival-settings[hidden],.standard-duration[hidden]{display:none}
+@media(max-width:520px){.arrival-grid{grid-template-columns:1fr}}
 .control-header{display:flex;justify-content:space-between;margin-bottom:6px}
 .value{color:#aaa}
 input[type=range]{width:100%}
@@ -41,7 +45,7 @@ input[type=range]{width:100%}
 <div class="wrap">
 
 <div class="card">
-<h1>🎬 DRM Animátor v6</h1>
+<h1>🎬 DRM Animátor v7</h1>
 <p>Nahraj obrázek a vytvoř jednoduchou animaci pro vysílání.</p>
 <label class="upload">
 <input id="file" type="file" accept="image/png,image/webp,image/jpeg">
@@ -58,6 +62,7 @@ input[type=range]{width:100%}
 <button class="effect" data-e="spin"><b>🔄 Otočka</b><span>1× otočení na místě</span></button>
 <button class="effect" data-e="pop"><b>💥 Vyskočení</b><span>Objeví se zvětšením</span></button>
 <button class="effect" data-e="glow"><b>✨ Záře</b><span>Objeví se a zmizí</span></button>
+<button class="effect" data-e="arriveStayLeave"><b>🚦 Příjezd – výdrž – odjezd</b><span>Přijede, zastaví a zase odjede</span></button>
 </div>
 </div>
 
@@ -91,6 +96,7 @@ input[type=range]{width:100%}
 <div class="card">
 <h2>3. Rychlost a opakování</h2>
 
+<div class="standard-duration" id="standardDuration">
 <div class="control">
 <div class="control-header"><span>Délka jednoho průběhu</span><span class="value" id="durationValue">2 s</span></div>
 <input id="duration" type="range" min="0.5" max="5" step="0.5" value="2">
@@ -101,6 +107,37 @@ input[type=range]{width:100%}
 <button class="preset durationPreset" data-duration="2">▶ 2 s</button>
 <button class="preset durationPreset" data-duration="3">🐢 3 s</button>
 <button class="preset durationPreset" data-duration="5">🐌 5 s</button>
+</div>
+</div>
+
+<div class="arrival-settings" id="arrivalSettings" hidden>
+<p>Každý směr i čas můžeš nastavit samostatně. Cílové místo se řídí pozicí obrázku v předchozí části.</p>
+<div class="arrival-grid">
+  <div>
+    <div class="control-header"><span>Směr příjezdu</span></div>
+    <select class="select-control" id="arrivalDirection">
+      <option value="left">Zleva</option><option value="right">Zprava</option><option value="top">Shora</option><option value="bottom">Zdola</option>
+    </select>
+    <div class="control">
+      <div class="control-header"><span>Doba příjezdu</span><span class="value" id="arrivalDurationValue">1,5 s</span></div>
+      <input id="arrivalDuration" type="range" min="0.5" max="5" step="0.5" value="1.5">
+    </div>
+  </div>
+  <div>
+    <div class="control-header"><span>Směr odjezdu</span></div>
+    <select class="select-control" id="departureDirection">
+      <option value="left">Doleva</option><option value="right" selected>Doprava</option><option value="top">Nahoru</option><option value="bottom">Dolů</option>
+    </select>
+    <div class="control">
+      <div class="control-header"><span>Doba odjezdu</span><span class="value" id="departureDurationValue">1,5 s</span></div>
+      <input id="departureDuration" type="range" min="0.5" max="5" step="0.5" value="1.5">
+    </div>
+  </div>
+</div>
+<div class="control">
+  <div class="control-header"><span>Doba výdrže na místě</span><span class="value" id="stayDurationValue">5 s</span></div>
+  <input id="stayDuration" type="range" min="1" max="30" step="1" value="5">
+</div>
 </div>
 
 <div class="control">
@@ -122,7 +159,7 @@ input[type=range]{width:100%}
 <button class="btn" id="download">⬇️ Vytvořit GIF</button>
 <span class="status" id="status">Nejdřív nahraj obrázek.</span>
 </div>
-<div class="note">Výstup 1920 × 1080 (Full HD), průhledné pozadí, 15 snímků/s. U režimu Loop se animace opakuje stále.</div>
+<div class="note">Výstup 1920 × 1080 (Full HD), průhledné pozadí, 15 snímků/s. U režimu Loop se animace opakuje stále. Nový režim umožňuje samostatně nastavit příjezd, výdrž i odjezd.</div>
 </div>
 
 </div>
@@ -139,11 +176,18 @@ let size=50;
 let posX=50;
 let posY=50;
 let duration=2;
+let arrivalDirection="left";
+let departureDirection="right";
+let arrivalDuration=1.5;
+let stayDuration=5;
+let departureDuration=1.5;
 let mode="once";
 let playing=false;
 let stopPreview=false;
 
 const status=document.getElementById("status");
+document.getElementById("arrivalSettings").hidden=true;
+document.getElementById("standardDuration").hidden=false;
 
 function setStatus(t){
   status.textContent=t;
@@ -188,6 +232,9 @@ document.querySelectorAll(".effect").forEach(b=>{
 
     b.classList.add("selected");
     effect=b.dataset.e;
+    const arrivalMode=effect==="arriveStayLeave";
+    document.getElementById("arrivalSettings").hidden=!arrivalMode;
+    document.getElementById("standardDuration").hidden=arrivalMode;
 
     if(img)draw(0);
   });
@@ -275,6 +322,37 @@ document.querySelectorAll(".durationPreset").forEach(b=>{
 
 
 /* =========================
+   PŘÍJEZD – VÝDRŽ – ODJEZD
+========================= */
+
+function formatSeconds(value){
+  return String(value).replace(".",",")+" s";
+}
+
+document.getElementById("arrivalDirection").addEventListener("change",e=>{
+  arrivalDirection=e.target.value;
+  if(img)draw(0);
+});
+document.getElementById("departureDirection").addEventListener("change",e=>{
+  departureDirection=e.target.value;
+  if(img)draw(0);
+});
+
+[
+  ["arrivalDuration",v=>arrivalDuration=v,"arrivalDurationValue"],
+  ["stayDuration",v=>stayDuration=v,"stayDurationValue"],
+  ["departureDuration",v=>departureDuration=v,"departureDurationValue"]
+].forEach(([id,setter,valueId])=>{
+  document.getElementById(id).addEventListener("input",e=>{
+    const value=+e.target.value;
+    setter(value);
+    document.getElementById(valueId).textContent=formatSeconds(value);
+    if(img)draw(0);
+  });
+});
+
+
+/* =========================
    REŽIM
 ========================= */
 
@@ -294,10 +372,13 @@ document.querySelectorAll(".mode").forEach(b=>{
 ========================= */
 
 function totalFrames(){
-  return Math.max(
-    2,
-    Math.round(duration*FPS)+1
-  );
+  if(effect==="arriveStayLeave"){
+    const arrive=Math.max(2,Math.round(arrivalDuration*FPS)+1);
+    const stay=Math.max(1,Math.round(stayDuration*FPS));
+    const depart=Math.max(2,Math.round(departureDuration*FPS)+1);
+    return arrive+stay+depart;
+  }
+  return Math.max(2,Math.round(duration*FPS)+1);
 }
 
 
@@ -328,6 +409,46 @@ function renderFrame(t){
   let alpha=1;
   let rotation=0;
 
+  if(effect==="arriveStayLeave"){
+    const arriveFrames=Math.max(2,Math.round(arrivalDuration*FPS)+1);
+    const stayFrames=Math.max(1,Math.round(stayDuration*FPS));
+    const departFrames=Math.max(2,Math.round(departureDuration*FPS)+1);
+    const frame=Math.round(t*(totalFrames()-1));
+    const targetX=x,targetY=y;
+    const halfW=img.width*finalScale/2;
+    const halfH=img.height*finalScale/2;
+
+    function offscreenPoint(direction){
+      if(direction==="left")return {x:-halfW,y:targetY};
+      if(direction==="right")return {x:W+halfW,y:targetY};
+      if(direction==="top")return {x:targetX,y:-halfH};
+      return {x:targetX,y:H+halfH};
+    }
+
+    if(frame<arriveFrames){
+      const p=arriveFrames<=1?1:frame/(arriveFrames-1);
+      const start=offscreenPoint(arrivalDirection);
+      const e=ease(p);
+      x=start.x+(targetX-start.x)*e;
+      y=start.y+(targetY-start.y)*e;
+    }else if(frame<arriveFrames+stayFrames){
+      x=targetX;y=targetY;
+    }else{
+      const departIndex=frame-arriveFrames-stayFrames;
+      const p=Math.max(0,Math.min(1,departIndex/(departFrames-1)));
+      const end=offscreenPoint(departureDirection);
+      const e=ease(p);
+      x=targetX+(end.x-targetX)*e;
+      y=targetY+(end.y-targetY)*e;
+    }
+
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.globalAlpha=1;
+    ctx.drawImage(img,-halfW,-halfH,halfW*2,halfH*2);
+    ctx.restore();
+    return;
+  }
 
   /* PŘÍLET ZLEVA */
 
