@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v14</title>
+<title>DRM Animátor v17</title>
 
 <style>
 *{box-sizing:border-box}
@@ -314,6 +314,10 @@ input[type=range]::-webkit-slider-thumb{width:24px;height:24px;border-radius:50%
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#75b7ff;border:2px solid #e8f4ff;box-shadow:0 1px 5px #0008}
 .state-toggle{width:100%;min-height:44px;border:2px solid #68788c;border-radius:10px;background:#111820;color:#fff;font-weight:750;font-size:15px;cursor:pointer;padding:9px 12px;text-align:center}
 .state-toggle.selected{background:#3186e8;color:#071321;border-color:#9acbff;box-shadow:0 0 0 1px #70b4ff inset}
+.option.is-disabled{opacity:.42;filter:grayscale(.55)}
+.option.is-disabled input,.option.is-disabled select{cursor:not-allowed}
+.option.is-disabled{pointer-events:none}
+.check .state-toggle{width:auto;min-width:112px}
 /* Větší úchop posuvníků pro přesnější ovládání na dotykové obrazovce */
 .control input[type=range]{height:34px;padding:6px 3px}
 
@@ -366,7 +370,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <div class="card">
 
-<h1>🎬 DRM Animátor v12</h1>
+<h1>🎬 DRM Animátor v15</h1>
 
 <p>
 Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
@@ -433,7 +437,7 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 <div id="arriveSettings" class="arrival-settings">
 <h2 style="margin-bottom:12px">Nastavení příletu</h2>
 <div class="arrival-field"><label>Směr příletu</label><div class="direction-buttons" role="group" aria-label="Směr příletu">
-<button type="button" class="direction-btn selected" data-group="arrive" data-value="left" aria-pressed="true">← Zleva</button><button type="button" class="direction-btn" data-group="arrive" data-value="right" aria-pressed="false">Zprava →</button><button type="button" class="direction-btn" data-group="arrive" data-value="top" aria-pressed="false">↑ Shora</button><button type="button" class="direction-btn" data-group="arrive" data-value="bottom" aria-pressed="false">↓ Zdola</button>
+<button type="button" class="direction-btn selected" data-group="arrive" data-value="left" aria-pressed="true">→ Zleva</button><button type="button" class="direction-btn" data-group="arrive" data-value="right" aria-pressed="false">← Zprava</button><button type="button" class="direction-btn" data-group="arrive" data-value="top" aria-pressed="false">↓ Shora</button><button type="button" class="direction-btn" data-group="arrive" data-value="bottom" aria-pressed="false">↑ Zdola</button>
 </div></div></div>
 
 <div id="popSettings" class="arrival-settings hidden">
@@ -454,8 +458,8 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 <h2 style="margin-bottom:12px">Nastavení směru průletu</h2>
 <div class="arrival-grid">
 <div class="arrival-field"><label>Směr průletu</label><div class="direction-buttons" id="flyDirectionButtons" role="group" aria-label="Směr průletu">
-<button type="button" class="direction-btn selected" data-group="fly" data-value="leftToRight" aria-pressed="true">← Zleva</button>
-<button type="button" class="direction-btn" data-group="fly" data-value="rightToLeft" aria-pressed="false">Zprava →</button>
+<button type="button" class="direction-btn selected" data-group="fly" data-value="leftToRight" aria-pressed="true">→ Zleva</button>
+<button type="button" class="direction-btn" data-group="fly" data-value="rightToLeft" aria-pressed="false">← Zprava</button>
 <button type="button" class="direction-btn" data-group="fly" data-value="bottomToTop" aria-pressed="false">↑ Zdola</button>
 <button type="button" class="direction-btn" data-group="fly" data-value="topToBottom" aria-pressed="false">↓ Shora</button>
 </div></div>
@@ -466,7 +470,7 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 <h2 style="margin-bottom:12px">Nastavení příjezdu a odjezdu</h2>
 <div class="arrival-grid">
 <div class="arrival-field"><label>Směr příjezdu</label><div class="direction-buttons" role="group" aria-label="Směr příjezdu">
-<button type="button" class="direction-btn selected" data-group="stayArrival" data-value="left" aria-pressed="true">← Zleva</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="right" aria-pressed="false">Zprava →</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="top" aria-pressed="false">↑ Shora</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="bottom" aria-pressed="false">↓ Zdola</button>
+<button type="button" class="direction-btn selected" data-group="stayArrival" data-value="left" aria-pressed="true">→ Zleva</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="right" aria-pressed="false">← Zprava</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="top" aria-pressed="false">↓ Shora</button><button type="button" class="direction-btn" data-group="stayArrival" data-value="bottom" aria-pressed="false">↑ Zdola</button>
 </div></div>
 <div class="arrival-field"><div class="control-header"><label for="arrivalDuration">Doba příjezdu</label><span class="value" id="arrivalDurationValue">1 s</span></div><input id="arrivalDuration" type="range" min="0.5" max="5" step="0.5" value="1"></div>
 <div class="arrival-field"><div class="control-header"><label for="stayDuration">Výdrž na místě</label><span class="value" id="stayDurationValue">5 s</span></div><input id="stayDuration" type="range" min="1" max="30" step="1" value="5"></div>
@@ -613,12 +617,8 @@ Vzhled textu
 <label>Styl</label>
 
 <div class="check">
-
-<label style="margin:0">
-<input id="boldText" type="checkbox" checked>
+<button type="button" class="state-toggle selected" id="boldText" aria-pressed="true">Zapnuto</button>
 <strong>Tučné písmo</strong>
-</label>
-
 </div>
 
 </div>
@@ -676,16 +676,14 @@ Vzhled textu
 
 <div class="check">
 
-<input id="outlineEnabled" type="checkbox">
-
-<span>Zapnout obrys</span>
+<button type="button" class="state-toggle" id="outlineEnabled" aria-pressed="false">Vypnuto</button>
 
 </div>
 
 </div>
 
 
-<div class="option">
+<div class="option" id="outlineColorOption">
 
 <label>Barva obrysu</label>
 
@@ -698,7 +696,7 @@ Vzhled textu
 </div>
 
 
-<div class="option">
+<div class="option" id="outlineWidthOption">
 
 <label>Tloušťka obrysu</label>
 
@@ -1350,20 +1348,27 @@ document.getElementById("fontFamily").addEventListener("change",e=>{
 });
 
 
-document.getElementById("boldText").addEventListener("change",e=>{
-
-  boldText=e.target.checked;
+bindStateToggle("boldText",active=>{
+  boldText=active;
   draw(0);
-
 });
 
-
-document.getElementById("outlineEnabled").addEventListener("change",e=>{
-
-  outlineEnabled=e.target.checked;
+function updateOutlineControls(){
+  ["outlineColorOption","outlineWidthOption"].forEach(id=>{
+    const option=document.getElementById(id);
+    if(!option)return;
+    option.classList.toggle("is-disabled",!outlineEnabled);
+    option.querySelectorAll("input,select,button").forEach(control=>{
+      control.disabled=!outlineEnabled;
+    });
+  });
+}
+bindStateToggle("outlineEnabled",active=>{
+  outlineEnabled=active;
+  updateOutlineControls();
   draw(0);
-
 });
+updateOutlineControls();
 
 
 document.getElementById("outlineColor").addEventListener("input",e=>{
