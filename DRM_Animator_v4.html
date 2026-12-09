@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v19</title>
+<title>DRM Animátor v24</title>
 
 <style>
 *{box-sizing:border-box}
@@ -512,6 +512,35 @@ textarea{min-height:76px;padding:9px;font-size:16px}
 .horizontal-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f0d84a;border:2px solid #fff4b0}
 @media(max-width:600px){.effect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.effect-grid .effect{aspect-ratio:2.1/1;min-height:70px}.effect-grid .effect span{font-size:10px}}
 
+
+/* V24 – skutečné číselné scroll pickery a kompaktní responzivní rozložení */
+.effect-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.effect-grid .effect{aspect-ratio:auto;min-height:70px}
+.rotation-row{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:8px}
+.rotation-row>.state-toggle{grid-column:auto;min-height:44px}
+.rotation-directions{display:contents}
+.rotation-dir{width:100%;height:44px;min-width:0;border-radius:50%;font-size:24px}
+.turn-picker{height:56px;display:grid;grid-template-rows:1fr 1.4fr 1fr;align-items:center;text-align:center;border:1px solid #536173;border-radius:11px;background:#151b23;overflow:hidden;touch-action:none;user-select:none;cursor:ns-resize}
+.turn-picker span{font-size:11px;color:#778596;line-height:1}
+.turn-picker output{font-size:20px;font-weight:900;color:#f3dc4c;line-height:1.1}
+.object-console{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center}
+.side-pickers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.picker-block{min-width:0;text-align:center}.picker-block>label{display:block;color:#c5cfdb;font-size:12px;font-weight:750;margin-bottom:6px}
+.number-picker{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #47576a;border-radius:12px;background:linear-gradient(180deg,#141a22,#222b36 50%,#141a22);touch-action:none;user-select:none;cursor:ns-resize}
+.vertical-picker{height:174px;flex-direction:column;gap:0;padding:5px 3px}
+.horizontal-picker{height:54px;flex-direction:row;gap:0;padding:3px 6px;cursor:ew-resize}
+.number-picker span{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;color:#8492a2;font-size:11px;opacity:.72;pointer-events:none}
+.number-picker output{flex:1.25;display:flex;align-items:center;justify-content:center;min-width:0;border-block:1px solid #e6d34c66;color:#f3dc4c;font-size:16px;font-weight:900;text-shadow:0 0 8px #f3dc4c44;pointer-events:none}
+.horizontal-picker span{font-size:12px}.horizontal-picker output{border-block:0;border-inline:1px solid #e6d34c66;min-width:42px}
+.picker-block small{display:block;color:#8f9aaa;font-size:10px;margin-top:5px}
+.picker-ends{display:flex;justify-content:space-between;color:#8794a4;font-size:9px;margin-top:3px}
+.object-stage{touch-action:pan-y}
+.stage-point{position:absolute;z-index:5;width:13px;height:13px;padding:0;border:1px solid #aeb7c2;border-radius:50%;background:#7d8793aa;opacity:.72;transform:translate(-50%,-50%);cursor:pointer}
+.stage-point:hover,.stage-point:focus-visible{opacity:1;background:#c1cad4;outline:2px solid #e6edf5;outline-offset:2px}
+.point-tl{left:5%;top:5%}.point-bl{left:5%;top:95%}.point-center{left:50%;top:50%}.point-tr{left:95%;top:5%}.point-br{left:95%;top:95%}
+.stage-ball{z-index:2}.stage-safe{z-index:1}
+@media(max-width:600px){.effect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.effect-grid .effect{min-height:66px}.rotation-row{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto}.rotation-row>.state-toggle{grid-column:1/-1}.rotation-dir{height:52px}.turn-picker{height:52px}.object-console{grid-template-columns:minmax(0,1fr)}.side-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}.vertical-picker{height:150px}}
+
 </style>
 </head>
 
@@ -521,7 +550,7 @@ textarea{min-height:76px;padding:9px;font-size:16px}
 
 <div class="card">
 
-<h1>🎬 DRM Animátor <small>v19</small></h1>
+<h1>🎬 DRM Animátor <small>v24</small></h1>
 
 <p>
 Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
@@ -603,15 +632,10 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 <div class="rotation-row">
   <button type="button" class="state-toggle" id="rotateEnabled" aria-pressed="false">Vypnuto</button>
   <div class="rotation-directions" role="group" aria-label="Směr otáčení">
-    <button type="button" class="rotation-dir" data-group="rotation" data-value="left" aria-label="Otáčet doleva" aria-pressed="false">↺</button>
     <button type="button" class="rotation-dir selected" data-group="rotation" data-value="right" aria-label="Otáčet doprava" aria-pressed="true">↻</button>
+    <button type="button" class="rotation-dir" data-group="rotation" data-value="left" aria-label="Otáčet doleva" aria-pressed="false">↺</button>
   </div>
-  <div class="turn-drum" id="turnDrum" aria-label="Počet otočení">
-    <button type="button" class="drum-step" data-drum="turns" data-step="1" aria-label="Více otočení">＋</button>
-    <output id="turnsDisplay" aria-live="polite">1×</output>
-    <button type="button" class="drum-step" data-drum="turns" data-step="-1" aria-label="Méně otočení">−</button>
-  </div>
-  <span class="rotation-caption">počet otočení</span>
+  <div class="turn-picker" id="turnDrum" data-picker="turns" tabindex="0" role="spinbutton" aria-label="Počet otočení" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1"><span></span><output id="turnsDisplay" aria-live="polite">1×</output><span></span></div>
 </div>
 <select id="rotateTurns" class="hidden" aria-hidden="true" tabindex="-1"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option></select>
 <input id="rotateCustom" type="number" min="1" max="20" step="1" value="1" class="hidden">
@@ -650,52 +674,28 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 
 <div class="card object-card">
 <h2>3. Umístění a velikost objektu</h2>
-<div class="object-console">
-  <div class="drum-column size-column">
-    <label for="size">Velikost</label>
-    <div class="vertical-drum" id="sizeDrum">
-      <button type="button" class="drum-step" data-drum="size" data-step="1" aria-label="Zvětšit objekt">＋</button>
-      <input class="drum-range vertical-range" type="range" min="5" max="100" step="1" value="50" data-target="size" aria-label="Velikost objektu">
-      <output id="sizeDrumValue">50 %</output>
-      <button type="button" class="drum-step" data-drum="size" data-step="-1" aria-label="Zmenšit objekt">−</button>
-    </div>
-    <small>menší ↕ větší</small>
-  </div>
-  <div class="stage-column">
-    <div class="object-stage" id="objectStage" aria-label="Vizualizace polohy a velikosti objektu">
-      <div class="stage-safe"></div>
-      <div class="stage-ball" id="stageBall"></div>
-      <span class="stage-tag">PLOCHA STREAMU 16:9</span>
-    </div>
-    <div class="horizontal-drum" id="xDrum">
-      <button type="button" class="drum-step" data-drum="x" data-step="-1" aria-label="Posunout doleva">‹</button>
-      <span class="axis-label">VLEVO</span><input class="drum-range horizontal-range" type="range" min="0" max="100" step="1" value="50" data-target="posX" aria-label="Vodorovné umístění"><output id="xDrumValue">50 %</output><span class="axis-label">VPRAVO</span>
-      <button type="button" class="drum-step" data-drum="x" data-step="1" aria-label="Posunout doprava">›</button>
-    </div>
-  </div>
-  <div class="drum-column y-column">
-    <label for="posY">Výška</label>
-    <div class="vertical-drum" id="yDrum">
-      <button type="button" class="drum-step" data-drum="y" data-step="-1" aria-label="Posunout výš">＋</button>
-      <input class="drum-range vertical-range" type="range" min="0" max="100" step="1" value="50" data-target="posY" aria-label="Svislé umístění">
-      <output id="yDrumValue">50 %</output>
-      <button type="button" class="drum-step" data-drum="y" data-step="1" aria-label="Posunout níž">−</button>
-    </div>
-    <small>nahoru ↕ dolů</small>
-  </div>
-</div>
-<div class="object-explain">Koule ukazuje přibližnou velikost a místo, kde se objekt objeví ve vysílacím obraze. Velikost 100 % znamená největší povolenou velikost objektu, nikoli celou obrazovku.</div>
+ <div class="object-console">
+   <div class="stage-column">
+     <div class="object-stage" id="objectStage" aria-label="Vizualizace polohy a velikosti objektu">
+       <div class="stage-safe"></div><div class="stage-ball" id="stageBall"></div>
+       <button type="button" class="stage-point point-tl" data-x="12" data-y="12" aria-label="Levý horní roh"></button>
+       <button type="button" class="stage-point point-bl" data-x="12" data-y="88" aria-label="Levý dolní roh"></button>
+       <button type="button" class="stage-point point-center" data-x="50" data-y="50" aria-label="Střed"></button>
+       <button type="button" class="stage-point point-tr" data-x="88" data-y="12" aria-label="Pravý horní roh"></button>
+       <button type="button" class="stage-point point-br" data-x="88" data-y="88" aria-label="Pravý dolní roh"></button>
+       <span class="stage-tag">PLOCHA STREAMU 16:9</span>
+     </div>
+     <div class="picker-block x-picker"><label>Vodorovná pozice</label><div class="number-picker horizontal-picker" id="xPicker" data-target="posX" data-count="9" tabindex="0" role="slider" aria-label="Vodorovná pozice" aria-valuemin="0" aria-valuemax="100"><span></span><span></span><span></span><span></span><output>50 %</output><span></span><span></span><span></span><span></span><span></span></div><div class="picker-ends"><span>VLEVO</span><span>VPRAVO</span></div></div>
+   </div>
+   <div class="side-pickers">
+     <div class="picker-block"><label>Velikost</label><div class="number-picker vertical-picker" id="sizePicker" data-target="size" data-count="5" tabindex="0" role="slider" aria-label="Velikost objektu" aria-valuemin="5" aria-valuemax="100"><span></span><span></span><output>50 %</output><span></span><span></span></div><small>menší ↕ větší</small></div>
+     <div class="picker-block"><label>Výška</label><div class="number-picker vertical-picker" id="yPicker" data-target="posY" data-count="5" tabindex="0" role="slider" aria-label="Svislá pozice" aria-valuemin="0" aria-valuemax="100"><span></span><span></span><output>50 %</output><span></span><span></span></div><small>nahoru ↕ dolů</small></div>
+   </div>
+ </div><div class="object-explain">Koule ukazuje přibližnou velikost a místo, kde se objekt objeví ve vysílacím obraze. Velikost 100 % znamená největší povolenou velikost objektu, nikoli celou obrazovku.</div>
 <div class="legacy-ranges" aria-hidden="true">
   <div class="control"><div class="control-header"><span>Velikost</span><span class="value" id="sizeValue">50 %</span></div><input id="size" type="range" min="5" max="100" value="50"></div>
   <div class="control"><div class="control-header"><span>Vodorovná pozice</span><span class="value" id="xValue">50 %</span></div><input id="posX" type="range" min="0" max="100" value="50"></div>
   <div class="control"><div class="control-header"><span>Svislá pozice</span><span class="value" id="yValue">50 %</span></div><input id="posY" type="range" min="0" max="100" value="50"></div>
-</div>
-<div class="presets position-presets">
-<button class="preset" data-x="12" data-y="12">↖ Levý horní</button>
-<button class="preset" data-x="12" data-y="88">↙ Levý dolní</button>
-<button class="preset" data-x="50" data-y="50">● Střed</button>
-<button class="preset" data-x="88" data-y="12">↗ Pravý horní</button>
-<button class="preset" data-x="88" data-y="88">↘ Pravý dolní</button>
 </div>
 <div id="textStylePanel" class="hidden">
 
@@ -895,23 +895,23 @@ Vzhled textu
 <div class="presets speed-presets" id="standardDurationPresets">
 
 <button class="preset durationPreset" data-duration="1">
-⚡ 1 s
+1 s
 </button>
 
 <button class="preset durationPreset" data-duration="2">
-▶ 2 s
+2 s
 </button>
 
 <button class="preset durationPreset" data-duration="3">
-🐢 3 s
+3 s
 </button>
 
 <button class="preset durationPreset" data-duration="5">
-🐌 5 s
+5 s
 </button>
 
 <button class="preset durationPreset" data-duration="10">
-🐌 10 s
+10 s
 </button>
 
 </div>
@@ -1592,42 +1592,32 @@ document.querySelectorAll('input[type="range"]:not(.drum-range)').forEach(enhanc
 
 
 
-/* V19: bubínkové ovládání – používá původní range hodnoty jako jediný zdroj pravdy. */
+/* V24: číselné scroll pickery – původní range prvky zůstávají zdrojem pravdy. */
 function updateObjectVisualization(){
- const size=Number(document.getElementById('size').value),x=Number(document.getElementById('posX').value),y=Number(document.getElementById('posY').value);
- const ball=document.getElementById('stageBall');
- if(ball){ball.style.left=x+'%';ball.style.top=y+'%';ball.style.width=(10+size*.42)+'%';}
- document.getElementById('sizeDrumValue').textContent=size+' %';
- document.getElementById('xDrumValue').textContent=x+' %';
- document.getElementById('yDrumValue').textContent=y+' %';
- document.querySelectorAll('.drum-range').forEach(r=>{const target=document.getElementById(r.dataset.target);if(target)r.value=target.value;});
+ const sz=Number(document.getElementById('size').value),x=Number(document.getElementById('posX').value),y=Number(document.getElementById('posY').value);
+ const ball=document.getElementById('stageBall');if(ball){ball.style.left=x+'%';ball.style.top=y+'%';ball.style.width=(10+sz*.42)+'%';}
+ document.querySelectorAll('.number-picker').forEach(p=>renderPicker(p));
 }
-[['size','sizeDrumValue'],['posX','xDrumValue'],['posY','yDrumValue']].forEach(([id])=>{
- const el=document.getElementById(id);el.addEventListener('input',updateObjectVisualization);el.addEventListener('change',updateObjectVisualization);
-});
-function stepRange(id,step){const el=document.getElementById(id);const min=Number(el.min||0),max=Number(el.max||100),inc=Number(el.step||1);const next=Math.max(min,Math.min(max,Number(el.value)+step*inc));el.value=String(Math.round(next/inc)*inc);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));draw(0);}
-document.querySelectorAll('[data-drum]').forEach(btn=>btn.addEventListener('click',()=>{
- const key=btn.dataset.drum,step=Number(btn.dataset.step);
- if(key==='turns'){
-   rotateTurns=Math.max(1,Math.min(20,Math.round((Number(rotateTurns)||1)+step)));
-   document.getElementById('turnsDisplay').textContent=rotateTurns+'×';
-   document.getElementById('rotateCustom').value=rotateTurns;
-   const sel=document.getElementById('rotateTurns');sel.value=String(Math.min(5,rotateTurns));
-   draw(0);return;
- }
- const map={size:'size',x:'posX',y:'posY'};stepRange(map[key],step);
-}));
-// Wheel/touch-friendly fine adjustment on the three drum surfaces.
-[['sizeDrum','size',1],['xDrum','posX',1],['yDrum','posY',-1]].forEach(([drum,id,sign])=>{
- const el=document.getElementById(drum);let last=0;
- el.addEventListener('wheel',e=>{e.preventDefault();const now=Date.now();if(now-last<35)return;last=now;stepRange(id,(e.deltaY<0?1:-1)*sign);},{passive:false});
-});
-document.querySelectorAll('.drum-range').forEach(r=>r.addEventListener('input',()=>{
- const target=document.getElementById(r.dataset.target);target.value=r.value;target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));draw(0);
-}));
-updateObjectVisualization();
-function updateRotationDrum(){document.getElementById('turnsDisplay').textContent=Math.max(1,Math.min(20,Math.round(Number(rotateTurns)||1)))+'×';}
-updateRotationDrum();
+function changeRange(id,delta){const el=document.getElementById(id);const min=Number(el.min||0),max=Number(el.max||100),step=Number(el.step)||1;const v=Math.max(min,Math.min(max,Number(el.value)+delta*step));el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));draw(0);}
+function renderPicker(p){
+ const id=p.dataset.target,el=id?document.getElementById(id):null;const value=id?Number(el.value):Number(rotateTurns)||1;const min=id?Number(el.min||0):1,max=id?Number(el.max||100):20;
+ const vertical=p.classList.contains('vertical-picker')||p.classList.contains('turn-picker');const count=Number(p.dataset.count||3);const children=[...p.children];
+ children.forEach((node,i)=>{if(node.tagName==='OUTPUT'){node.textContent=value+(id==='size'||id==='posX'||id==='posY'?' %':'×');return;}const offset=i-(children.length-1)/2;const v=Math.max(min,Math.min(max,value+offset));node.textContent=(v===value?'':String(v));});
+ p.setAttribute('aria-valuenow',String(value));
+}
+function bindPicker(p){let start=0,last=0,acc=0;const id=p.dataset.target;const vertical=p.classList.contains('vertical-picker')||p.classList.contains('turn-picker');
+ const apply=delta=>{acc+=delta;const whole=acc<0?Math.ceil(acc):Math.floor(acc);if(!whole)return;acc-=whole;if(id)changeRange(id,whole);else{rotateTurns=Math.max(1,Math.min(20,rotateTurns+whole));document.getElementById('rotateCustom').value=rotateTurns;updateRotationDrum();draw(0);}};
+ p.addEventListener('wheel',e=>{e.preventDefault();const wheelDelta=id==='size'?-e.deltaY:(id==='posY'?e.deltaY:(id==='posX'?-e.deltaY:(vertical?e.deltaY:e.deltaX||e.deltaY)));apply(wheelDelta/40);},{passive:false});
+ p.addEventListener('pointerdown',e=>{start=vertical?e.clientY:e.clientX;last=start;acc=0;p.setPointerCapture(e.pointerId);});
+ p.addEventListener('pointermove',e=>{if(!p.hasPointerCapture(e.pointerId))return;const now=vertical?e.clientY:e.clientX;const delta=last-now;last=now;apply((id==='posY'?-delta:delta)/18);});
+ p.addEventListener('pointerup',e=>{if(p.hasPointerCapture(e.pointerId))p.releasePointerCapture(e.pointerId);});
+ p.addEventListener('keydown',e=>{if(['ArrowUp','ArrowRight'].includes(e.key)){e.preventDefault();if(id)changeRange(id,1);else{rotateTurns=Math.min(20,rotateTurns+1);updateRotationDrum();draw(0);}}if(['ArrowDown','ArrowLeft'].includes(e.key)){e.preventDefault();if(id)changeRange(id,-1);else{rotateTurns=Math.max(1,rotateTurns-1);updateRotationDrum();draw(0);}}});
+}
+document.querySelectorAll('.number-picker').forEach(p=>{bindPicker(p);renderPicker(p);});
+['size','posX','posY'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',updateObjectVisualization);el.addEventListener('change',updateObjectVisualization);});
+document.querySelectorAll('.stage-point').forEach(b=>b.addEventListener('click',()=>{setRangeFromPreset('posX',Number(b.dataset.x));setRangeFromPreset('posY',Number(b.dataset.y));updateObjectVisualization();draw(0);}));
+function updateRotationDrum(){const p=document.getElementById('turnDrum');if(p)renderPicker(p);document.getElementById('turnsDisplay').textContent=Math.max(1,Math.min(20,Math.round(Number(rotateTurns)||1)))+'×';}
+bindPicker(document.getElementById('turnDrum'));updateRotationDrum();updateObjectVisualization();
 
 /* POČET SNÍMKŮ */
 
