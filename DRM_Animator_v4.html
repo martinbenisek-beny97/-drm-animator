@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v10</title>
+<title>DRM Animátor v14</title>
 
 <style>
 *{box-sizing:border-box}
@@ -316,6 +316,31 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .state-toggle.selected{background:#3186e8;color:#071321;border-color:#9acbff;box-shadow:0 0 0 1px #70b4ff inset}
 /* Větší úchop posuvníků pro přesnější ovládání na dotykové obrazovce */
 .control input[type=range]{height:34px;padding:6px 3px}
+
+/* Pravítkové posuvníky se zvětšovací lupou */
+.ruler-slider{position:relative;height:94px;margin:8px 0 0;padding:0 12px;user-select:none;touch-action:pan-y}
+.ruler-slider .ruler-readout{position:absolute;top:0;left:var(--pct,50%);transform:translateX(-50%);min-width:58px;text-align:center;color:#eaf4ff;font-size:19px;font-weight:800;line-height:24px;pointer-events:none;text-shadow:0 1px 3px #000}
+.ruler-slider .ruler-track{position:absolute;left:0;right:0;top:51px;height:20px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;border-top:2px solid #8997a8}
+.ruler-slider .tick{height:8px;width:1px;background:#8b98a8;opacity:.65}
+.ruler-slider .tick.major{height:15px;width:2px;background:#c1ccd9;opacity:.9}
+.ruler-slider .ruler-lens{position:absolute;top:31px;left:var(--pct,50%);transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:#3186e8;border:3px solid #d7ecff;box-shadow:0 2px 9px #000b;display:flex;align-items:center;justify-content:center;color:#071321;font-size:14px;font-weight:900;pointer-events:none;z-index:2;white-space:nowrap}
+.ruler-slider .ruler-end{position:absolute;top:73px;color:#85909e;font-size:11px;pointer-events:none}
+.ruler-slider .ruler-end.start{left:0}.ruler-slider .ruler-end.end{right:0}
+.ruler-slider input[type=range]{position:absolute;left:0;top:25px;width:100%;height:62px;margin:0;padding:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+.ruler-slider input[type=range]{appearance:none;background:transparent}.ruler-slider input[type=range]::-webkit-slider-runnable-track{background:transparent;border:0}.ruler-slider input[type=range]::-moz-range-track{background:transparent;border:0}.ruler-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:62px;background:transparent;border:0;box-shadow:none;cursor:ew-resize}
+.ruler-slider input[type=range]::-moz-range-thumb{width:42px;height:62px;border:0;background:transparent;cursor:ew-resize}
+.ruler-slider:focus-within .ruler-lens{box-shadow:0 0 0 3px #9acbff,0 2px 9px #000b}
+
+.control .ruler-slider{margin-bottom:0}
+/* Číselné hodnoty jsou zároveň přímé vstupy */
+.value-edit{display:inline-flex!important;align-items:center;gap:3px;padding:2px 6px!important}
+.value-edit input{width:48px;min-width:36px;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-weight:800;text-align:right;padding:0;appearance:textfield}
+.value-edit input::-webkit-inner-spin-button,.value-edit input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.value-edit .unit{font-size:.9em;opacity:.85}
+.ruler-slider .ruler-readout{pointer-events:auto;width:76px;height:26px;padding:0 3px;border:1px solid #627d9b;border-radius:6px;background:#172333;color:#eaf4ff;font-family:inherit;font-size:18px;font-weight:800;line-height:24px;text-align:center;z-index:4;cursor:text;outline:none}
+.ruler-slider .ruler-readout:focus{border-color:#9acbff;box-shadow:0 0 0 2px #3186e8}
+
+
 @media(max-width:650px){.arrival-grid{grid-template-columns:1fr}}
 
 @media(max-width:650px){
@@ -341,7 +366,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <div class="card">
 
-<h1>🎬 DRM Animátor v10</h1>
+<h1>🎬 DRM Animátor v12</h1>
 
 <p>
 Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
@@ -422,6 +447,7 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 <h2 style="margin-bottom:12px">Otočení objektu</h2><div class="arrival-grid">
 <div class="arrival-field"><label>Otáčení během animace</label><button type="button" class="state-toggle" id="rotateEnabled" aria-pressed="false">Vypnuto</button></div>
 <div class="arrival-field"><label for="rotateTurns">Počet otočení</label><select id="rotateTurns"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="custom">Vlastní počet…</option></select><input id="rotateCustom" type="number" min="0.25" max="30" step="0.25" value="1" class="hidden" style="width:100%;margin-top:8px;height:38px;border-radius:8px;background:#111318;color:white;border:1px solid #555;padding:8px"></div>
+<div class="arrival-field"><label>Směr otáčení</label><div class="direction-buttons" role="group" aria-label="Směr otáčení"><button type="button" class="direction-btn selected" data-group="rotation" data-value="right" aria-pressed="true">↻ Doprava</button><button type="button" class="direction-btn" data-group="rotation" data-value="left" aria-pressed="false">↺ Doleva</button></div></div>
 </div><div class="note">Otočení je ve výchozím stavu vypnuté. Probíhá současně se zvolenou animací.</div></div>
 
 <div id="flySettings" class="arrival-settings hidden">
@@ -802,8 +828,8 @@ Jednou
 <canvas
   id="c"
   class="preview"
-  width="1280"
-  height="720"
+  width="1920"
+  height="1080"
 ></canvas>
 
 
@@ -848,7 +874,7 @@ const ctx=canvas.getContext("2d");
 let img=null;
 let objectType="image";
 
-let effect="in";
+let effect="arrive";
 
 let size=50;
 let posX=50;
@@ -864,7 +890,7 @@ let departureDuration=1;
 let flyDirection="leftToRight";
 let arriveDirection="left";
 let popInDuration=.5, popHoldDuration=1, popOutDuration=.5;
-let rotateEnabled=false, rotateTurns=1;
+let rotateEnabled=false, rotateTurns=1, rotateDirection="right";
 
 let playing=false;
 let stopPreview=false;
@@ -1029,14 +1055,38 @@ document.querySelectorAll(".effect").forEach(b=>{
 });
 
 
+/* Synchronizace předvoleb, číselných hodnot a pravítkových stupnic. */
+function refreshRuler(id){
+  const el=document.getElementById(id);
+  if(el && typeof el._updateRuler==="function") el._updateRuler();
+}
+function refreshPresetButtons(){
+  document.querySelectorAll(".preset[data-x][data-y]").forEach(b=>{
+    const active=Number(b.dataset.x)===posX && Number(b.dataset.y)===posY;
+    b.classList.toggle("selected",active);
+    b.setAttribute("aria-pressed",String(active));
+  });
+  document.querySelectorAll(".durationPreset").forEach(b=>{
+    const active=Math.abs(Number(b.dataset.duration)-duration)<1e-9;
+    b.classList.toggle("selected",active);
+    b.setAttribute("aria-pressed",String(active));
+  });
+}
+function setRangeFromPreset(id,value){
+  const el=document.getElementById(id);
+  el.value=String(value);
+  el.dispatchEvent(new Event("input",{bubbles:true}));
+  el.dispatchEvent(new Event("change",{bubbles:true}));
+}
+
 /* VELIKOST */
 
 document.getElementById("size").addEventListener("input",e=>{
 
   size=+e.target.value;
 
-  document.getElementById("sizeValue").textContent=
-    size+" %";
+  setNumericDisplay("sizeValue",size);
+  refreshRuler("size");
 
   draw(0);
 
@@ -1049,8 +1099,9 @@ document.getElementById("posX").addEventListener("input",e=>{
 
   posX=+e.target.value;
 
-  document.getElementById("xValue").textContent=
-    posX+" %";
+  setNumericDisplay("xValue",posX);
+  refreshRuler("posX");
+  refreshPresetButtons();
 
   draw(0);
 
@@ -1063,8 +1114,9 @@ document.getElementById("posY").addEventListener("input",e=>{
 
   posY=+e.target.value;
 
-  document.getElementById("yValue").textContent=
-    posY+" %";
+  setNumericDisplay("yValue",posY);
+  refreshRuler("posY");
+  refreshPresetButtons();
 
   draw(0);
 
@@ -1084,9 +1136,11 @@ document.querySelectorAll(".preset").forEach(b=>{
       document.getElementById("duration").value=
         duration;
 
-      document.getElementById("durationValue").textContent=
-        duration+" s";
-
+      setNumericDisplay("durationValue",duration);
+      setRangeFromPreset("duration",duration);
+      refreshRuler("duration");
+      refreshPresetButtons();
+      draw(0);
       return;
 
     }
@@ -1095,16 +1149,9 @@ document.querySelectorAll(".preset").forEach(b=>{
 
       posX=+b.dataset.x;
       posY=+b.dataset.y;
-
-      document.getElementById("posX").value=posX;
-      document.getElementById("posY").value=posY;
-
-      document.getElementById("xValue").textContent=
-        posX+" %";
-
-      document.getElementById("yValue").textContent=
-        posY+" %";
-
+      setRangeFromPreset("posX",posX);
+      setRangeFromPreset("posY",posY);
+      refreshPresetButtons();
       draw(0);
 
     }
@@ -1127,6 +1174,10 @@ document.querySelectorAll(".direction-btn").forEach(button=>{
     if(group==="arrive")arriveDirection=value;
     if(group==="stayArrival")arrivalDirection=value;
     if(group==="departure")departureDirection=value;
+    if(group==="rotation"){
+      rotateDirection=value;
+      setRotationEnabled(true);
+    }
     draw(0);
   });
 });
@@ -1140,7 +1191,7 @@ document.querySelectorAll(".direction-btn").forEach(button=>{
 ].forEach(([id,setter,valueId])=>{
   document.getElementById(id).addEventListener("input",e=>{
     const v=+e.target.value;setter(v);
-    document.getElementById(valueId).textContent=v+" s";
+    setNumericDisplay(valueId,v);
     draw(0);
   });
 });
@@ -1151,8 +1202,9 @@ document.getElementById("duration").addEventListener("input",e=>{
 
   duration=+e.target.value;
 
-  document.getElementById("durationValue").textContent=
-    duration+" s";
+  setNumericDisplay("durationValue",duration);
+  refreshRuler("duration");
+  refreshPresetButtons();
 
 });
 
@@ -1163,11 +1215,11 @@ document.querySelectorAll(".durationPreset").forEach(b=>{
 
     duration=+b.dataset.duration;
 
-    document.getElementById("duration").value=
-      duration;
-
-    document.getElementById("durationValue").textContent=
-      duration+" s";
+    setRangeFromPreset("duration",duration);
+    setNumericDisplay("durationValue",duration);
+    refreshRuler("duration");
+    refreshPresetButtons();
+    draw(0);
 
   });
 
@@ -1194,10 +1246,36 @@ document.querySelectorAll(".mode").forEach(b=>{
 
 
 /* OTOČENÍ – volitelná vlastnost všech animací */
+function updateRotationToggle(){
+  const button=document.getElementById("rotateEnabled");
+  button.setAttribute("aria-pressed",String(rotateEnabled));
+  button.classList.toggle("selected",rotateEnabled);
+  button.textContent=rotateEnabled?"Zapnuto":"Vypnuto";
+}
+function updateRotationDirectionButtons(){
+  document.querySelectorAll('.direction-btn[data-group="rotation"]').forEach(button=>{
+    const active=rotateEnabled && button.dataset.value===rotateDirection;
+    button.classList.toggle("selected",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+}
+function setRotationEnabled(active){
+  rotateEnabled=!!active;
+  if(rotateEnabled && !document.querySelector('.direction-btn[data-group="rotation"].selected')){
+    rotateDirection="right";
+  }
+  updateRotationToggle();
+  updateRotationDirectionButtons();
+}
 function bindStateToggle(id, onChange){
   const button=document.getElementById(id);
   button.addEventListener("click",()=>{
     const active=button.getAttribute("aria-pressed")!=="true";
+    if(id==="rotateEnabled"){
+      setRotationEnabled(active);
+      draw(0);
+      return;
+    }
     button.setAttribute("aria-pressed",String(active));
     button.classList.toggle("selected",active);
     button.textContent=active?"Zapnuto":"Vypnuto";
@@ -1302,6 +1380,80 @@ document.getElementById("outlineWidth").addEventListener("input",e=>{
   draw(0);
 
 });
+
+/* Jednotné pravítkové ovládání: původní range zůstává zdrojem hodnoty i klávesnicového ovládání. */
+function formatRulerValue(input){
+  const n=Number(input.value);
+  const step=Number(input.step)||1;
+  const decimals=(String(step).split(".")[1]||"").length;
+  return n.toFixed(Math.min(2,decimals)).replace(".",",");
+}
+function snapRangeValue(input,raw){
+  const normalized=String(raw).trim().replace(/,/g,".");
+  if(!normalized || !Number.isFinite(Number(normalized)))return null;
+  const min=Number(input.min||0),max=Number(input.max||100),step=Number(input.step)||1;
+  const clamped=Math.max(min,Math.min(max,Number(normalized)));
+  const snapped=Math.max(min,Math.min(max,min+Math.round((clamped-min)/step)*step));
+  const decimals=Math.min(4,(String(step).split(".")[1]||"").length);
+  return Number(snapped.toFixed(decimals));
+}
+function commitNumericInput(input,field){
+  const next=snapRangeValue(input,field.value);
+  if(next===null){field.value=formatRulerValue(input);return;}
+  input.value=String(next);
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+  input.dispatchEvent(new Event("change",{bubbles:true}));
+}
+function setNumericDisplay(id,value){
+  const field=document.getElementById(id);
+  if(field && field.matches("input"))field.value=String(value).replace(".",",");
+}
+function enhanceRange(input){
+  if(input.dataset.rulerReady)return;
+  input.dataset.rulerReady="1";
+  const wrap=document.createElement("div");
+  wrap.className="ruler-slider";
+  input.parentNode.insertBefore(wrap,input);
+  wrap.appendChild(input);
+  const readout=document.createElement("input");readout.type="text";readout.inputMode="decimal";readout.className="ruler-readout";readout.setAttribute("aria-label","Číselná hodnota posuvníku");
+  const track=document.createElement("div");track.className="ruler-track";
+  const lens=document.createElement("div");lens.className="ruler-lens";
+  const minLabel=document.createElement("span");minLabel.className="ruler-end start";minLabel.textContent=input.min||"0";
+  const maxLabel=document.createElement("span");maxLabel.className="ruler-end end";maxLabel.textContent=input.max||"100";
+  const valueEl=document.getElementById(input.id+"Value");
+  let headerInput=null;
+  if(valueEl && valueEl.tagName==="SPAN"){
+    const original=valueEl.textContent.trim();
+    const match=original.match(/^[-+]?\d+(?:[.,]\d+)?\s*(.*)$/);
+    const unit=(match&&match[1])||"";
+    const shell=document.createElement("span");shell.className="value value-edit";
+    headerInput=document.createElement("input");headerInput.type="text";headerInput.inputMode="decimal";headerInput.id=valueEl.id;headerInput.setAttribute("aria-label","Zadat číselnou hodnotu");
+    const unitEl=document.createElement("span");unitEl.className="unit";unitEl.textContent=unit;
+    shell.append(headerInput,unitEl);valueEl.replaceWith(shell);
+    headerInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commitNumericInput(input,headerInput);headerInput.blur();}});
+    headerInput.addEventListener("blur",()=>commitNumericInput(input,headerInput));
+  }
+  readout.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commitNumericInput(input,readout);readout.blur();}});
+  readout.addEventListener("blur",()=>commitNumericInput(input,readout));
+  for(let i=0;i<=20;i++){const tick=document.createElement("i");tick.className="tick"+(i%5===0?" major":"");track.appendChild(tick);}
+  wrap.append(readout,track,lens,minLabel,maxLabel);
+  function update(){
+    const min=Number(input.min||0),max=Number(input.max||100),v=Number(input.value);
+    const pct=max===min?0:(v-min)/(max-min)*100;
+    wrap.style.setProperty("--pct",`${Math.max(0,Math.min(100,pct))}%`);
+    const value=formatRulerValue(input);
+    readout.value=value;lens.textContent=value;
+    if(headerInput && document.activeElement!==headerInput)headerInput.value=value;
+    if(document.activeElement!==readout)readout.value=value;
+  }
+  input._updateRuler=update;
+  input.addEventListener("input",update);
+  input.addEventListener("change",update);
+  window.addEventListener("resize",update);
+  update();
+}
+document.querySelectorAll('input[type="range"]').forEach(enhanceRange);
+
 
 
 
@@ -1499,10 +1651,10 @@ function renderFrame(t){
   } else if(effect==="pop"){
     const state=popPhaseAt(frame);
     if(state.phase==="in") {const p=ease(state.progress);scaleFactor=.08+.92*p;alpha=p;phaseProgress=state.progress;}
-    else if(state.phase==="hold"){scaleFactor=1;alpha=1;phaseProgress=0;}
-    else {const p=ease(state.progress);scaleFactor=1-.92*p;alpha=1-p;phaseProgress=state.progress;}
+    else if(state.phase==="hold"){scaleFactor=1;alpha=1;phaseProgress=t;}
+    else {const p=ease(state.progress);scaleFactor=1-.92*p;alpha=1-p;phaseProgress=t;}
   }
-  if(rotateEnabled) rotation=Math.PI*2*rotateTurns*phaseProgress;
+  if(rotateEnabled) rotation=(rotateDirection==="left"?-1:1)*Math.PI*2*rotateTurns*phaseProgress;
 
   if(objectType==="text"){
     ctx.save();
@@ -1920,6 +2072,13 @@ document.getElementById("download").addEventListener("click",async ()=>{
 
 });
 
+// Výchozí UI a renderovací stav musí odpovídat stejným hodnotám v JS.
+setRotationEnabled(rotateEnabled);
+document.getElementById("rotateTurns").value="1";
+document.getElementById("rotateCustom").classList.add("hidden");
+refreshPresetButtons();
+["size","posX","posY","duration"].forEach(refreshRuler);
+draw(0);
 </script>
 
 </body>
