@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRM Animátor v21</title>
+<title>DRM Animátor v19</title>
 
 <style>
 *{box-sizing:border-box}
@@ -361,6 +361,157 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     font-size:26px
   }
 }
+
+
+/* DRM Animátor v18 – kompaktní rozhraní a svislá pravítka podle referenčního videa */
+body{background:#111216;color:#f5f6f8}
+.wrap{max-width:1040px;padding:10px}
+.card{padding:14px;margin-bottom:10px;border-radius:15px;border-width:1px;box-shadow:0 2px 8px #0005}
+.wrap>.card:nth-of-type(n){background:#1d2128;border:1px solid #39424f}
+.arrival-settings{background:#242b35;border:1px solid #465365}
+.arrival-field,.option{background:#202630;border:1px solid #3d4a5b;box-shadow:none}
+.control,.presets{background:#242c37;border:1px solid #465365}
+h1{font-size:23px;margin-bottom:3px;letter-spacing:-.3px}
+h1 small{font-size:12px;color:#8993a2;font-weight:600}
+h2{font-size:16px;margin:0 0 10px}
+p{font-size:13px;margin:3px 0 10px;line-height:1.35}
+.control{margin-top:9px;padding:9px;border-radius:11px}
+.control-header{align-items:center;gap:8px;margin-bottom:2px;font-size:13px}
+.value-edit{padding:1px 5px!important;border-radius:7px;background:#15191f;border:1px solid #536173;color:#f6f8fb}
+.value-edit input{width:42px;font-size:14px}
+.presets{padding:7px;gap:5px;margin-top:7px;border-width:1px}
+.preset,.mode{padding:6px 9px;border-radius:8px;font-size:12px}
+.grid{gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.effect{padding:10px;border-radius:10px;border-width:1px}
+.effect b{font-size:13px}
+.effect span{font-size:11px;line-height:1.25;margin-top:3px}
+.type-switch{gap:6px;margin-bottom:10px}
+.type-btn{padding:8px;border-radius:9px;font-size:13px}
+.upload{padding:14px;border-radius:11px;font-size:13px}
+textarea{min-height:76px;padding:9px;font-size:16px}
+.arrival-settings{margin-top:10px;padding:10px;border-width:1px;border-radius:11px}
+.arrival-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.arrival-field,.option{padding:8px;border-radius:9px;border-width:1px;min-width:0}
+.arrival-field label,.option label{font-size:11px;margin-bottom:5px;line-height:1.25}
+.direction-buttons{gap:5px}
+.direction-btn{min-height:34px;padding:6px 4px;font-size:12px;border-radius:7px}
+.state-toggle{min-height:35px;padding:6px 9px;font-size:13px;border-width:1px;border-radius:8px}
+.arrival-field .value,.control-header .value{font-size:12px;padding:2px 6px}
+.note{font-size:11px;margin-top:7px}
+.text-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.option select{height:32px;font-size:12px}
+.option input[type=color]{height:30px}
+.align-btn{padding:6px 4px;font-size:13px}
+.controls{gap:7px;margin-top:10px}
+.btn{padding:9px 13px;border-radius:9px;font-size:13px}
+.status{font-size:12px}
+.preview{border-radius:10px}
+
+/* Svislé pravítko: hodnota roste směrem vzhůru, číselné zadávání zůstává zachováno. */
+.ruler-slider{position:relative;width:100%;height:142px;margin:5px 0 0;padding:0;user-select:none;touch-action:pan-y;overflow:visible}
+.ruler-slider .ruler-track{position:absolute;left:34px;top:5px;bottom:5px;right:auto;width:2px;height:auto;border:0;border-left:1px solid #59616c;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.ruler-slider .tick{width:6px;height:1px;flex:0 0 1px;background:#87909c;opacity:.62}
+.ruler-slider .tick.major{width:11px;height:2px;flex-basis:2px;background:#c4cbd4;opacity:.95;position:relative}
+.ruler-slider .tick.major::after{content:attr(data-label);position:absolute;right:15px;top:-7px;color:#78818d;font-size:9px;line-height:12px;white-space:nowrap;font-weight:500}
+.ruler-slider .ruler-lens{position:absolute;left:16px;top:calc(100% - var(--pct,50%));transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:#17191e;border:1px solid #56616e;box-shadow:0 0 0 2px #252a32,0 0 12px 2px #d5bd35aa;display:flex;align-items:center;justify-content:center;color:#e8e9eb;font-size:13px;font-weight:800;pointer-events:none;z-index:2;white-space:nowrap}
+.ruler-slider .ruler-lens::after{content:'↕';opacity:.65;font-size:13px}
+.ruler-slider .ruler-readout{position:absolute;left:58px;top:calc(100% - var(--pct,50%));transform:translateY(-50%);width:62px;height:38px;padding:0;border:0;border-radius:0;background:transparent;color:#e8cf36;font-family:inherit;font-size:27px;font-weight:500;line-height:34px;text-align:left;z-index:4;cursor:text;outline:none;text-shadow:0 0 8px #bda52a55}
+.ruler-slider .ruler-readout:focus{border-bottom:1px solid #e8cf36;box-shadow:none}
+.ruler-slider .ruler-end{position:absolute;left:8px;right:auto;color:#77818e;font-size:9px;line-height:11px;pointer-events:none}
+.ruler-slider .ruler-end.start{bottom:0;top:auto}.ruler-slider .ruler-end.end{top:0;bottom:auto}
+.ruler-slider input[type=range]{position:absolute;left:calc(34px - 71px);top:calc(50% - 19px);width:142px;height:38px;margin:0;padding:0;opacity:0;cursor:ns-resize;z-index:5;transform:rotate(-90deg);transform-origin:center;touch-action:pan-y}
+.ruler-slider input[type=range]{appearance:none;background:transparent}
+.ruler-slider input[type=range]::-webkit-slider-runnable-track{background:transparent;border:0}
+.ruler-slider input[type=range]::-moz-range-track{background:transparent;border:0}
+.ruler-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;background:transparent;border:0;box-shadow:none;cursor:ns-resize}
+.ruler-slider input[type=range]::-moz-range-thumb{width:38px;height:38px;border:0;background:transparent;cursor:ns-resize}
+.ruler-slider:focus-within .ruler-lens{box-shadow:0 0 0 2px #e8cf36,0 0 14px 3px #d5bd35aa}
+.control .ruler-slider{margin-bottom:0}
+/* Tři základní nastavení vedle sebe; na telefonu se přirozeně zalamují. */
+#size,#posX,#posY{max-width:100%}
+.card:has(>#size),.card:has(>#posX){min-width:0}
+#textStylePanel{margin-top:10px}
+@media(max-width:700px){
+ .wrap{padding:7px}.card{padding:10px;margin-bottom:8px}
+ .wrap>.card:nth-of-type(3)>.control{display:inline-flex;vertical-align:top;flex-direction:column;width:48%;margin-right:1%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wrap>.card:nth-of-type(3)>.control{display:inline-flex;vertical-align:top;flex-direction:column;width:48%;margin-right:1%}
+ .arrival-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .text-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ h1{font-size:20px}.arrival-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ruler-slider{height:128px}.ruler-slider input[type=range]{width:128px;left:calc(34px - 64px)}
+ .ruler-slider .ruler-readout{font-size:24px;width:55px;left:54px}
+ .ruler-slider .ruler-lens{left:15px;width:34px;height:34px}
+}
+
+
+/* v19 – nový kompaktní pracovní panel */
+.effect-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.effect-grid .effect{aspect-ratio:1/1;min-height:108px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px}
+.effect-grid .effect b{font-size:14px}.effect-grid .effect span{font-size:10px;max-width:130px}
+.rotation-panel h2{margin-bottom:8px}
+.rotation-row{display:grid;grid-template-columns:minmax(105px,1fr) 1fr minmax(78px,1fr) auto;align-items:center;gap:8px}
+.rotation-row .state-toggle{width:100%;min-height:38px}
+.rotation-directions{display:flex;gap:5px;justify-content:center}
+.rotation-dir{width:34px;height:34px;border-radius:50%;border:1px solid #59616c;background:#111820;color:#fff;font-size:21px;line-height:1;cursor:pointer}
+.rotation-dir.selected{background:#3186e8;color:#071321;border-color:#9acbff}
+.turn-drum{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;gap:3px;border:1px solid #4b5a6c;border-radius:9px;background:#151b23;padding:3px}
+.turn-drum output{font-size:16px;font-weight:800;color:#f1d94c;min-width:28px}
+.drum-step{border:0;border-radius:7px;background:#303b49;color:#fff;font-size:18px;font-weight:800;min-width:28px;min-height:28px;cursor:pointer;touch-action:manipulation}
+.rotation-caption{font-size:11px;color:#aab4c2;white-space:nowrap}
+.object-card{overflow:hidden}
+.object-console{display:grid;grid-template-columns:66px minmax(0,1fr) 66px;gap:10px;align-items:stretch}
+.drum-column{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0}
+.drum-column label{font-size:12px;color:#c5cfdb;font-weight:700}
+.vertical-drum{width:100%;min-height:206px;border:1px solid #47576a;border-radius:13px;background:linear-gradient(180deg,#141a22,#222b36 50%,#141a22);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px;position:relative;overflow:hidden}
+.vertical-drum:before{content:"";position:absolute;left:8px;right:8px;top:50%;height:1px;background:#e6d34c66}
+.vertical-drum output{font-size:16px;font-weight:850;color:#f3dc4c;text-shadow:0 0 8px #f3dc4c44;z-index:1;writing-mode:vertical-rl;transform:rotate(180deg)}
+.drum-column small{font-size:9px;color:#8f9aaa;text-align:center;line-height:1.2}
+.stage-column{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.object-stage{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #647386;border-radius:10px;background:linear-gradient(180deg,#303b49,#1a222d);box-shadow:inset 0 0 25px #0007}
+.stage-safe{position:absolute;inset:5%;border:1px dashed #9ba9b955;border-radius:3px;pointer-events:none}
+.stage-ball{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 28%,#fff8a8 0,#e6c93b 25%,#a77b19 68%,#5a421b 100%);box-shadow:inset -7px -9px 14px #39270a88,inset 4px 5px 9px #fff8,0 3px 12px #0009;transition:left .08s linear,top .08s linear,width .08s linear}
+.stage-tag{position:absolute;right:6px;bottom:4px;color:#b9c3cf99;font-size:8px;letter-spacing:.08em;pointer-events:none}
+.horizontal-drum{display:grid;grid-template-columns:30px auto auto auto 30px;align-items:center;gap:5px;border:1px solid #47576a;border-radius:9px;background:#151b23;padding:4px}
+.horizontal-drum output{font-weight:850;color:#f3dc4c;font-size:13px;text-align:center;min-width:36px}
+.axis-label{font-size:9px;color:#8794a4;text-align:center}
+.object-explain{font-size:11px;line-height:1.35;color:#aab4c2;margin-top:8px}
+.legacy-ranges{display:none!important}
+.position-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.position-presets .preset{padding:8px 4px;min-height:36px;font-size:11px;white-space:normal}
+.speed-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
+.speed-presets .preset{width:100%;padding:8px 4px;text-align:center}
+.repeat-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+.repeat-presets .mode{width:100%;padding:9px 5px;text-align:center}
+.action-layout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.action-layout #play,.action-layout #download{width:100%;min-height:42px}
+.action-spacer{display:block}
+@media(max-width:600px){
+ .wrap{padding:7px}.card{padding:10px}.effect-grid .effect{min-height:88px}.effect-grid .effect span{font-size:9px}
+ .rotation-row{grid-template-columns:minmax(88px,1fr) 76px 76px;gap:6px}.rotation-caption{display:none}
+ .object-console{grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
+ .vertical-drum{min-height:154px;padding:5px 2px}.vertical-drum output{font-size:13px}
+ .drum-step{min-width:25px;min-height:25px}
+ .position-presets .preset{font-size:9px;padding:6px 2px}
+}
+@media(max-width:360px){.effect-grid .effect{min-height:78px;padding:5px}.effect-grid .effect b{font-size:12px}.rotation-row{grid-template-columns:82px 70px 70px}.horizontal-drum{grid-template-columns:25px auto auto auto 25px;gap:2px}.axis-label{font-size:8px}}
+
+
+.drum-range{appearance:none;background:transparent;accent-color:#f0d84a;cursor:grab;touch-action:none;z-index:2}
+.vertical-range{position:absolute;inset:30px 0 30px;width:100%;height:calc(100% - 60px);writing-mode:vertical-lr;direction:rtl;opacity:.9}
+.vertical-range::-webkit-slider-runnable-track{background:repeating-linear-gradient(to bottom,#9aa8b8 0 1px,transparent 1px 9px);width:3px;border-radius:4px}
+.vertical-range::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#f0d84a;border:2px solid #fff4b0;box-shadow:0 0 8px #f0d84a88}
+.vertical-range::-moz-range-track{background:repeating-linear-gradient(to bottom,#9aa8b8 0 1px,transparent 1px 9px);width:3px}
+.vertical-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f0d84a;border:2px solid #fff4b0}
+.horizontal-range{min-width:50px;width:100%;height:22px;grid-column:3;grid-row:1}
+.horizontal-range::-webkit-slider-runnable-track{height:3px;background:repeating-linear-gradient(to right,#9aa8b8 0 1px,transparent 1px 9px)}
+.horizontal-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#f0d84a;border:2px solid #fff4b0;box-shadow:0 0 7px #f0d84a88}
+.horizontal-range::-moz-range-track{height:3px;background:repeating-linear-gradient(to right,#9aa8b8 0 1px,transparent 1px 9px)}
+.horizontal-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f0d84a;border:2px solid #fff4b0}
+@media(max-width:600px){.effect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.effect-grid .effect{aspect-ratio:2.1/1;min-height:70px}.effect-grid .effect span{font-size:10px}}
+
 </style>
 </head>
 
@@ -370,7 +521,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <div class="card">
 
-<h1>🎬 DRM Animátor v21</h1>
+<h1>🎬 DRM Animátor <small>v19</small></h1>
 
 <p>
 Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
@@ -427,7 +578,7 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 
 <h2>2. Vyber animaci</h2>
 
-<div class="grid">
+<div class="grid effect-grid">
 <button class="effect selected" data-e="arrive"><b>➡️ Přílet</b><span>Přijede zvoleným směrem a zůstane</span></button>
 <button class="effect" data-e="fly"><b>🚀 Průlet</b><span>Přes celou obrazovku</span></button>
 <button class="effect" data-e="pop"><b>💥 Vyskočení</b><span>Zvětší se, chvíli vydrží a zmizí</span></button>
@@ -447,12 +598,24 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 <div class="arrival-field"><div class="control-header"><label for="popOutDuration">Doba zmenšení a zmizení</label><span class="value" id="popOutDurationValue">0,5 s</span></div><input id="popOutDuration" type="range" min="0.2" max="3" step="0.1" value="0.5"></div>
 </div></div>
 
-<div id="rotationSettings" class="arrival-settings">
-<h2 style="margin-bottom:12px">Otočení objektu</h2><div class="arrival-grid">
-<div class="arrival-field"><label>Otáčení během animace</label><button type="button" class="state-toggle" id="rotateEnabled" aria-pressed="false">Vypnuto</button></div>
-<div class="arrival-field"><label for="rotateTurns">Počet otočení</label><select id="rotateTurns"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="custom">Vlastní počet…</option></select><input id="rotateCustom" type="number" min="0.25" max="30" step="0.25" value="1" class="hidden" style="width:100%;margin-top:8px;height:38px;border-radius:8px;background:#111318;color:white;border:1px solid #555;padding:8px"></div>
-<div class="arrival-field"><label>Směr otáčení</label><div class="direction-buttons" role="group" aria-label="Směr otáčení"><button type="button" class="direction-btn selected" data-group="rotation" data-value="right" aria-pressed="true">↻ Doprava</button><button type="button" class="direction-btn" data-group="rotation" data-value="left" aria-pressed="false">↺ Doleva</button></div></div>
-</div><div class="note">Otočení je ve výchozím stavu vypnuté. U Vyskočení se vlastní počet zaokrouhlí na celé otočky, aby objekt během výdrže zůstal v poloze 0.</div></div>
+<div id="rotationSettings" class="arrival-settings rotation-panel">
+<h2>Otočení objektu</h2>
+<div class="rotation-row">
+  <button type="button" class="state-toggle" id="rotateEnabled" aria-pressed="false">Vypnuto</button>
+  <div class="rotation-directions" role="group" aria-label="Směr otáčení">
+    <button type="button" class="rotation-dir" data-group="rotation" data-value="left" aria-label="Otáčet doleva" aria-pressed="false">↺</button>
+    <button type="button" class="rotation-dir selected" data-group="rotation" data-value="right" aria-label="Otáčet doprava" aria-pressed="true">↻</button>
+  </div>
+  <div class="turn-drum" id="turnDrum" aria-label="Počet otočení">
+    <button type="button" class="drum-step" data-drum="turns" data-step="1" aria-label="Více otočení">＋</button>
+    <output id="turnsDisplay" aria-live="polite">1×</output>
+    <button type="button" class="drum-step" data-drum="turns" data-step="-1" aria-label="Méně otočení">−</button>
+  </div>
+  <span class="rotation-caption">počet otočení</span>
+</div>
+<select id="rotateTurns" class="hidden" aria-hidden="true" tabindex="-1"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option></select>
+<input id="rotateCustom" type="number" min="1" max="20" step="1" value="1" class="hidden">
+</div>
 
 <div id="flySettings" class="arrival-settings hidden">
 <h2 style="margin-bottom:12px">Nastavení směru průletu</h2>
@@ -485,89 +648,55 @@ Nejprve pojmenuj animaci, potom nahraj obrázek nebo vytvoř animovaný nápis.
 </div>
 
 
-<div class="card">
-
-<h2>3. Nastavení objektu</h2>
-
-<div class="control">
-
-<div class="control-header">
-<span>Velikost</span>
-<span class="value" id="sizeValue">50 %</span>
+<div class="card object-card">
+<h2>3. Umístění a velikost objektu</h2>
+<div class="object-console">
+  <div class="drum-column size-column">
+    <label for="size">Velikost</label>
+    <div class="vertical-drum" id="sizeDrum">
+      <button type="button" class="drum-step" data-drum="size" data-step="1" aria-label="Zvětšit objekt">＋</button>
+      <input class="drum-range vertical-range" type="range" min="5" max="100" step="1" value="50" data-target="size" aria-label="Velikost objektu">
+      <output id="sizeDrumValue">50 %</output>
+      <button type="button" class="drum-step" data-drum="size" data-step="-1" aria-label="Zmenšit objekt">−</button>
+    </div>
+    <small>menší ↕ větší</small>
+  </div>
+  <div class="stage-column">
+    <div class="object-stage" id="objectStage" aria-label="Vizualizace polohy a velikosti objektu">
+      <div class="stage-safe"></div>
+      <div class="stage-ball" id="stageBall"></div>
+      <span class="stage-tag">PLOCHA STREAMU 16:9</span>
+    </div>
+    <div class="horizontal-drum" id="xDrum">
+      <button type="button" class="drum-step" data-drum="x" data-step="-1" aria-label="Posunout doleva">‹</button>
+      <span class="axis-label">VLEVO</span><input class="drum-range horizontal-range" type="range" min="0" max="100" step="1" value="50" data-target="posX" aria-label="Vodorovné umístění"><output id="xDrumValue">50 %</output><span class="axis-label">VPRAVO</span>
+      <button type="button" class="drum-step" data-drum="x" data-step="1" aria-label="Posunout doprava">›</button>
+    </div>
+  </div>
+  <div class="drum-column y-column">
+    <label for="posY">Výška</label>
+    <div class="vertical-drum" id="yDrum">
+      <button type="button" class="drum-step" data-drum="y" data-step="-1" aria-label="Posunout výš">＋</button>
+      <input class="drum-range vertical-range" type="range" min="0" max="100" step="1" value="50" data-target="posY" aria-label="Svislé umístění">
+      <output id="yDrumValue">50 %</output>
+      <button type="button" class="drum-step" data-drum="y" data-step="1" aria-label="Posunout níž">−</button>
+    </div>
+    <small>nahoru ↕ dolů</small>
+  </div>
 </div>
-
-<input
-  id="size"
-  type="range"
-  min="5"
-  max="100"
-  value="50"
->
-
+<div class="object-explain">Koule ukazuje přibližnou velikost a místo, kde se objekt objeví ve vysílacím obraze. Velikost 100 % znamená největší povolenou velikost objektu, nikoli celou obrazovku.</div>
+<div class="legacy-ranges" aria-hidden="true">
+  <div class="control"><div class="control-header"><span>Velikost</span><span class="value" id="sizeValue">50 %</span></div><input id="size" type="range" min="5" max="100" value="50"></div>
+  <div class="control"><div class="control-header"><span>Vodorovná pozice</span><span class="value" id="xValue">50 %</span></div><input id="posX" type="range" min="0" max="100" value="50"></div>
+  <div class="control"><div class="control-header"><span>Svislá pozice</span><span class="value" id="yValue">50 %</span></div><input id="posY" type="range" min="0" max="100" value="50"></div>
 </div>
-
-
-<div class="control">
-
-<div class="control-header">
-<span>Vodorovná pozice</span>
-<span class="value" id="xValue">50 %</span>
+<div class="presets position-presets">
+<button class="preset" data-x="12" data-y="12">↖ Levý horní</button>
+<button class="preset" data-x="12" data-y="88">↙ Levý dolní</button>
+<button class="preset" data-x="50" data-y="50">● Střed</button>
+<button class="preset" data-x="88" data-y="12">↗ Pravý horní</button>
+<button class="preset" data-x="88" data-y="88">↘ Pravý dolní</button>
 </div>
-
-<input
-  id="posX"
-  type="range"
-  min="0"
-  max="100"
-  value="50"
->
-
-</div>
-
-
-<div class="control">
-
-<div class="control-header">
-<span>Svislá pozice</span>
-<span class="value" id="yValue">50 %</span>
-</div>
-
-<input
-  id="posY"
-  type="range"
-  min="0"
-  max="100"
-  value="50"
->
-
-</div>
-
-
-<div class="presets">
-
-<button class="preset" data-x="12" data-y="12">
-↖ Levý horní
-</button>
-
-<button class="preset" data-x="88" data-y="12">
-↗ Pravý horní
-</button>
-
-<button class="preset" data-x="12" data-y="88">
-↙ Levý dolní
-</button>
-
-<button class="preset" data-x="88" data-y="88">
-↘ Pravý dolní
-</button>
-
-<button class="preset" data-x="50" data-y="50">
-● Střed
-</button>
-
-</div>
-
-
 <div id="textStylePanel" class="hidden">
 
 <div class="control">
@@ -630,11 +759,11 @@ Vzhled textu
 
 <div class="align-buttons">
 
-<button class="align-btn" data-align="left">
+<button class="align-btn selected" data-align="left">
 ⬅
 </button>
 
-<button class="align-btn selected" data-align="center">
+<button class="align-btn" data-align="center">
 ↔
 </button>
 
@@ -739,7 +868,7 @@ Vzhled textu
 
 <h2>4. Rychlost a opakování</h2>
 
-<div class="control" id="standardDurationControl">
+<div class="control hidden" id="standardDurationControl">
 
 <div class="control-header">
 
@@ -763,7 +892,7 @@ Vzhled textu
 </div>
 
 
-<div class="presets" id="standardDurationPresets">
+<div class="presets speed-presets" id="standardDurationPresets">
 
 <button class="preset durationPreset" data-duration="1">
 ⚡ 1 s
@@ -781,10 +910,6 @@ Vzhled textu
 🐌 5 s
 </button>
 
-<button class="preset durationPreset" data-duration="7">
-🐢 7 s
-</button>
-
 <button class="preset durationPreset" data-duration="10">
 🐌 10 s
 </button>
@@ -798,7 +923,7 @@ Vzhled textu
 <span>Opakování</span>
 </div>
 
-<div class="presets">
+<div class="presets repeat-presets">
 
 <button class="mode selected" data-mode="once">
 Jednou
@@ -831,11 +956,13 @@ Jednou
 ></canvas>
 
 
-<div class="controls">
+<div class="controls action-layout">
 
 <button class="btn" id="play">
 ▶ Náhled
 </button>
+
+<span class="action-spacer" aria-hidden="true"></span>
 
 <button class="btn" id="download">
 ⬇️ Vytvořit GIF
@@ -898,7 +1025,7 @@ let textColor="#ffffff";
 let fontFamily="Arial";
 let boldText=true;
 
-let textAlign="center";
+let textAlign="left";
 let textVAlign="middle";
 
 let outlineEnabled=false;
@@ -1179,6 +1306,11 @@ document.querySelectorAll(".direction-btn").forEach(button=>{
     draw(0);
   });
 });
+document.querySelectorAll(".rotation-dir").forEach(button=>button.addEventListener("click",()=>{
+  rotateDirection=button.dataset.value;
+  setRotationEnabled(true);
+  draw(0);
+}));
 [
   ["arrivalDuration",v=>arrivalDuration=v,"arrivalDurationValue"],
   ["stayDuration",v=>stayDuration=v,"stayDurationValue"],
@@ -1251,7 +1383,7 @@ function updateRotationToggle(){
   button.textContent=rotateEnabled?"Zapnuto":"Vypnuto";
 }
 function updateRotationDirectionButtons(){
-  document.querySelectorAll('.direction-btn[data-group="rotation"]').forEach(button=>{
+  document.querySelectorAll('[data-group="rotation"]').forEach(button=>{
     const active=rotateEnabled && button.dataset.value===rotateDirection;
     button.classList.toggle("selected",active);
     button.setAttribute("aria-pressed",String(active));
@@ -1259,7 +1391,7 @@ function updateRotationDirectionButtons(){
 }
 function setRotationEnabled(active){
   rotateEnabled=!!active;
-  if(rotateEnabled && !document.querySelector('.direction-btn[data-group="rotation"].selected')){
+  if(rotateEnabled && !document.querySelector('.rotation-dir[data-group="rotation"].selected')){
     rotateDirection="right";
   }
   updateRotationToggle();
@@ -1287,9 +1419,10 @@ document.getElementById("rotateTurns").addEventListener("change",e=>{
   const custom=e.target.value==="custom";
   document.getElementById("rotateCustom").classList.toggle("hidden",!custom);
   if(!custom)rotateTurns=+e.target.value;
+  updateRotationDrum();
   draw(0);
 });
-document.getElementById("rotateCustom").addEventListener("input",e=>{rotateTurns=Math.max(.25,Math.min(30,+e.target.value||1));draw(0);});
+document.getElementById("rotateCustom").addEventListener("input",e=>{rotateTurns=Math.max(1,Math.min(20,Math.round(+e.target.value||1)));updateRotationDrum();draw(0);});
 
 /* ZAROVNÁNÍ */
 
@@ -1411,59 +1544,90 @@ function commitNumericInput(input,field){
 }
 function setNumericDisplay(id,value){
   const field=document.getElementById(id);
-  if(field && field.matches("input"))field.value=String(value).replace(".",",");
+  if(field){const formatted=String(value).replace(".",",");if(field.matches("input"))field.value=formatted;else field.textContent=formatted+ (field.textContent.includes("%")?" %":field.textContent.includes("s")?" s":"");}
 }
 function enhanceRange(input){
   if(input.dataset.rulerReady)return;
   input.dataset.rulerReady="1";
-  const wrap=document.createElement("div");
-  wrap.className="ruler-slider";
-  input.parentNode.insertBefore(wrap,input);
-  wrap.appendChild(input);
+  const wrap=document.createElement("div");wrap.className="ruler-slider";
+  input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
   const readout=document.createElement("input");readout.type="text";readout.inputMode="decimal";readout.className="ruler-readout";readout.setAttribute("aria-label","Číselná hodnota posuvníku");
   const track=document.createElement("div");track.className="ruler-track";
   const lens=document.createElement("div");lens.className="ruler-lens";
   const minLabel=document.createElement("span");minLabel.className="ruler-end start";minLabel.textContent=input.min||"0";
   const maxLabel=document.createElement("span");maxLabel.className="ruler-end end";maxLabel.textContent=input.max||"100";
-  const valueEl=document.getElementById(input.id+"Value");
-  let headerInput=null;
+  const valueId=({posX:"xValue",posY:"yValue"})[input.id]||input.id+"Value";
+  const valueEl=document.getElementById(valueId);let headerInput=null;
   if(valueEl && valueEl.tagName==="SPAN"){
-    const original=valueEl.textContent.trim();
-    const match=original.match(/^[-+]?\d+(?:[.,]\d+)?\s*(.*)$/);
-    const unit=(match&&match[1])||"";
+    const original=valueEl.textContent.trim();const match=original.match(/^[-+]?\d+(?:[.,]\d+)?\s*(.*)$/);const unit=(match&&match[1])||"";
     const shell=document.createElement("span");shell.className="value value-edit";
     headerInput=document.createElement("input");headerInput.type="text";headerInput.inputMode="decimal";headerInput.id=valueEl.id;headerInput.setAttribute("aria-label","Zadat číselnou hodnotu");
-    const unitEl=document.createElement("span");unitEl.className="unit";unitEl.textContent=unit;
-    shell.append(headerInput,unitEl);valueEl.replaceWith(shell);
+    const unitEl=document.createElement("span");unitEl.className="unit";unitEl.textContent=unit;shell.append(headerInput,unitEl);valueEl.replaceWith(shell);
     headerInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commitNumericInput(input,headerInput);headerInput.blur();}});
     headerInput.addEventListener("blur",()=>commitNumericInput(input,headerInput));
   }
   readout.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commitNumericInput(input,readout);readout.blur();}});
   readout.addEventListener("blur",()=>commitNumericInput(input,readout));
-  for(let i=0;i<=20;i++){const tick=document.createElement("i");tick.className="tick"+(i%5===0?" major":"");track.appendChild(tick);}
+  for(let i=0;i<=10;i++){
+    const tick=document.createElement("i");tick.className="tick"+(i%2===0?" major":"");
+    if(i%2===0){const min=Number(input.min||0),max=Number(input.max||100);const val=min+(max-min)*(1-i/10);const decimals=Math.min(2,(String(Number(input.step)||1).split(".")[1]||"").length);tick.dataset.label=String(Number(val.toFixed(decimals))).replace(".",",");}
+    track.appendChild(tick);
+  }
   wrap.append(readout,track,lens,minLabel,maxLabel);
   function update(){
-    const min=Number(input.min||0),max=Number(input.max||100),v=Number(input.value);
-    const pct=max===min?0:(v-min)/(max-min)*100;
+    const min=Number(input.min||0),max=Number(input.max||100),v=Number(input.value);const pct=max===min?0:(v-min)/(max-min)*100;
     wrap.style.setProperty("--pct",`${Math.max(0,Math.min(100,pct))}%`);
-    const value=formatRulerValue(input);
-    readout.value=value;lens.textContent=value;
+    const value=formatRulerValue(input);readout.value=value;lens.setAttribute("aria-label",`Hodnota ${value}`);
     if(headerInput && document.activeElement!==headerInput)headerInput.value=value;
     if(document.activeElement!==readout)readout.value=value;
   }
-  input._updateRuler=update;
-  input.addEventListener("input",update);
-  input.addEventListener("change",update);
-  window.addEventListener("resize",update);
-  update();
+  input._updateRuler=update;input.addEventListener("input",update);input.addEventListener("change",update);window.addEventListener("resize",update);update();
 }
-document.querySelectorAll('input[type="range"]').forEach(enhanceRange);
+document.querySelectorAll('input[type="range"]:not(.drum-range)').forEach(enhanceRange);
 
 
 
 
 
 
+
+
+/* V19: bubínkové ovládání – používá původní range hodnoty jako jediný zdroj pravdy. */
+function updateObjectVisualization(){
+ const size=Number(document.getElementById('size').value),x=Number(document.getElementById('posX').value),y=Number(document.getElementById('posY').value);
+ const ball=document.getElementById('stageBall');
+ if(ball){ball.style.left=x+'%';ball.style.top=y+'%';ball.style.width=(10+size*.42)+'%';}
+ document.getElementById('sizeDrumValue').textContent=size+' %';
+ document.getElementById('xDrumValue').textContent=x+' %';
+ document.getElementById('yDrumValue').textContent=y+' %';
+ document.querySelectorAll('.drum-range').forEach(r=>{const target=document.getElementById(r.dataset.target);if(target)r.value=target.value;});
+}
+[['size','sizeDrumValue'],['posX','xDrumValue'],['posY','yDrumValue']].forEach(([id])=>{
+ const el=document.getElementById(id);el.addEventListener('input',updateObjectVisualization);el.addEventListener('change',updateObjectVisualization);
+});
+function stepRange(id,step){const el=document.getElementById(id);const min=Number(el.min||0),max=Number(el.max||100),inc=Number(el.step||1);const next=Math.max(min,Math.min(max,Number(el.value)+step*inc));el.value=String(Math.round(next/inc)*inc);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));draw(0);}
+document.querySelectorAll('[data-drum]').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.drum,step=Number(btn.dataset.step);
+ if(key==='turns'){
+   rotateTurns=Math.max(1,Math.min(20,Math.round((Number(rotateTurns)||1)+step)));
+   document.getElementById('turnsDisplay').textContent=rotateTurns+'×';
+   document.getElementById('rotateCustom').value=rotateTurns;
+   const sel=document.getElementById('rotateTurns');sel.value=String(Math.min(5,rotateTurns));
+   draw(0);return;
+ }
+ const map={size:'size',x:'posX',y:'posY'};stepRange(map[key],step);
+}));
+// Wheel/touch-friendly fine adjustment on the three drum surfaces.
+[['sizeDrum','size',1],['xDrum','posX',1],['yDrum','posY',-1]].forEach(([drum,id,sign])=>{
+ const el=document.getElementById(drum);let last=0;
+ el.addEventListener('wheel',e=>{e.preventDefault();const now=Date.now();if(now-last<35)return;last=now;stepRange(id,(e.deltaY<0?1:-1)*sign);},{passive:false});
+});
+document.querySelectorAll('.drum-range').forEach(r=>r.addEventListener('input',()=>{
+ const target=document.getElementById(r.dataset.target);target.value=r.value;target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));draw(0);
+}));
+updateObjectVisualization();
+function updateRotationDrum(){document.getElementById('turnsDisplay').textContent=Math.max(1,Math.min(20,Math.round(Number(rotateTurns)||1)))+'×';}
+updateRotationDrum();
 
 /* POČET SNÍMKŮ */
 
@@ -1486,17 +1650,6 @@ function popPhaseAt(frame){
   if(frame<a+h)return {phase:"hold",progress:0};
   return {phase:"out",progress:Math.min(1,(frame-a-h)/(d-1))};
 }
-function popRotationTurns(frame){
-  const a=Math.max(2,Math.round(popInDuration*FPS)+1), h=Math.max(1,Math.round(popHoldDuration*FPS)), d=Math.max(2,Math.round(popOutDuration*FPS)+1);
-  const inSpan=a-1, outSpan=d-1, inShare=inSpan/(inSpan+outSpan);
-  const totalTurns=Math.max(0,Math.round(rotateTurns));
-  const inTurns=Math.round(totalTurns*inShare), outTurns=totalTurns-inTurns;
-  if(frame<a)return inTurns*Math.min(1,frame/inSpan);
-  if(frame<a+h)return inTurns;
-  const outProgress=Math.min(1,Math.max(0,(frame-a-h)/outSpan));
-  return inTurns+outTurns*outProgress;
-}
-
 function offscreenPoint(direction,halfW,halfH,targetX,targetY){
   if(direction==="left")return {x:-halfW,y:targetY};
   if(direction==="right")return {x:W+halfW,y:targetY};
@@ -1666,14 +1819,11 @@ function renderFrame(t){
     else {x=targetX;y=targetY;phaseProgress=t;}
   } else if(effect==="pop"){
     const state=popPhaseAt(frame);
-    if(state.phase==="in") {const p=ease(state.progress);scaleFactor=.08+.92*p;alpha=p;}
-    else if(state.phase==="hold"){scaleFactor=1;alpha=1;}
-    else {const p=ease(state.progress);scaleFactor=1-.92*p;alpha=1-p;}
+    if(state.phase==="in") {const p=ease(state.progress);scaleFactor=.08+.92*p;alpha=p;phaseProgress=state.progress;}
+    else if(state.phase==="hold"){scaleFactor=1;alpha=1;phaseProgress=t;}
+    else {const p=ease(state.progress);scaleFactor=1-.92*p;alpha=1-p;phaseProgress=t;}
   }
-  if(rotateEnabled){
-    const turns=effect==="pop"?popRotationTurns(frame):rotateTurns*phaseProgress;
-    rotation=(rotateDirection==="left"?-1:1)*Math.PI*2*turns;
-  }
+  if(rotateEnabled) rotation=(rotateDirection==="left"?-1:1)*Math.PI*2*rotateTurns*phaseProgress;
 
   if(objectType==="text"){
     ctx.save();
@@ -1970,8 +2120,6 @@ document.getElementById("download").addEventListener("click",async ()=>{
         workers:2,
 
         quality:10,
-
-        repeat:mode==="once"?-1:0,
 
         width:W,
 
